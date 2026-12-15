@@ -4,8 +4,10 @@
 
 ## โครงสร้างไฟล์
 - `iHC_WinTools.cmd` — ตัวเปิดไฟล์เดียว (รันได้ทั้งแบบ Local ในเครื่อง และ Online ดึงอัปเดตจาก GitHub)
-- `app/main.ps1` — หน้าต่างโปรแกรม WPF GUI (Windows 11 Light)
-- `app/config.json` — รวมลิงก์ดาวน์โหลดไดรเวอร์และรายชื่อโปรแกรม `winget` (แก้ไฟล์นี้บนเว็บ GitHub ได้ทันที)
+- `app/main.ps1` — หน้าต่างโปรแกรม WPF GUI (Windows 11 Light, ไอคอน `iHC` เฉพาะตัว, แถบสรุปสภาพเครื่องตอนเปิดแอป, Tooltip อธิบายทุกปุ่ม) เปิดใช้งานได้ครบทั้ง 5 แท็บ (ตั้งค่าหลังลง Windows, แอดมิน & แก้เคสด่วน + เตรียมรีเซ็ต Windows ข้าม OOBE, ไดรเวอร์ & RGB, แก้ค้าง/เสียงช็อต & ปัญหาเกม, เช็กสเปก & เทสต์เครื่อง) พร้อมล็อก PIN เฉพาะปุ่มเสี่ยงสูง และสร้าง System Restore Point อัตโนมัติก่อนแก้ค่าระบบ
+- `app/config.json` — รวมลิงก์ดาวน์โหลดไดรเวอร์, รายชื่อโปรแกรม `winget` (รวม UltraViewer, RustDesk, Malwarebytes, ชุด Runtime เกม) และรหัส `adminPin` (ค่าเริ่มต้น `1234`) แก้บนเว็บ GitHub ได้ทันที
+
+> **หมายเหตุเรื่อง `adminPin`:** เนื่องจาก Repo นี้เป็นแบบ Public ค่า PIN มีไว้เพื่อ **ป้องกันการกดพลาดในปุ่มเสี่ยง** ไม่ใช่ระบบป้องกันความลับระดับสูง หากต้องการเปลี่ยนรหัสให้แก้ค่า `"adminPin"` ใน `app/config.json` ได้เลยครับ
 
 ## วิธีทดสอบบนเครื่องทันที (Local Mode)
 ดับเบิลคลิก `iHC_WinTools.cmd` ได้เลย ตัวเปิดจะเห็นโฟลเดอร์ `app\` ข้างๆ และเปิดหน้าต่างโปรแกรมทันที
@@ -16,7 +18,7 @@
 2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น GitHub (branch `main`)
 3. เปิดไฟล์ `iHC_WinTools.cmd` แก้บรรทัดนี้ให้เป็นชื่อบัญชี GitHub ของคุณ:
    ```bat
-   set "GITHUB_RAW_BASE=https://raw.githubusercontent.com/ชื่อบัญชีของคุณ/iHC-WinTools/main"
+   set "GITHUB_RAW_BASE=https://raw.githubusercontent.com/toeiclub96-ux/iHC-WinTools/main"
    ```
 4. เวลาส่งให้เพื่อน ส่งแค่ไฟล์ `iHC_WinTools.cmd` ไฟล์เดียว (บีบเป็น `.zip` ก่อนส่งทาง LINE/เมล)
    เมื่อเพื่อนเปิด มันจะดึง `app/config.json` และ `app/main.ps1` เวอร์ชันล่าสุดจาก GitHub มาทำงานให้อัตโนมัติ
