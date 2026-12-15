@@ -1,0 +1,8 @@
+*.log
+*.tmp
+temp/
+Driver_Backup/
+PC_Health_Report.txt
+PC_Freeze_Diag.txt
+PC_QuickBench_Report.txt
+.vs/

@@ -1,0 +1,43 @@
+﻿{
+  "appName": "iHC WinTools",
+  "version": "1.0.0",
+  "credit": "powered by Toei.iHC",
+  "urls": {
+    "nvidiaApp": "https://www.nvidia.com/en-us/software/nvidia-app/",
+    "amdDrivers": "https://www.amd.com/en/support/download/drivers.html",
+    "intelDsa": "https://www.intel.com/content/www/us/en/support/detect.html",
+    "asus": "https://www.asus.com/supportonly/armoury%20crate/helpdesk_download/",
+    "msi": "https://www.msi.com/Landing/MSI-Center",
+    "gigabyte": "https://www.gigabyte.com/Consumer/Software/GIGABYTE-Control-Center/global/",
+    "asrock": "https://www.asrock.com/microsite/PolychromeRGB/"
+  },
+  "basicApps": [
+    { "id": "Google.Chrome", "source": "winget", "name": "Google Chrome", "category": "Browser", "defaultChecked": true },
+    { "id": "7zip.7zip", "source": "winget", "name": "7-Zip", "category": "Utility", "defaultChecked": true },
+    { "id": "XPFCC4CD725961", "source": "msstore", "name": "LINE Desktop", "category": "Chat", "defaultChecked": true },
+    { "id": "VideoLAN.VLC", "source": "winget", "name": "VLC media player", "category": "Media", "defaultChecked": true },
+    { "id": "Discord.Discord", "source": "winget", "name": "Discord", "category": "Chat", "defaultChecked": false },
+    { "id": "Adobe.Acrobat.Reader.64-bit", "source": "winget", "name": "Adobe Acrobat Reader", "category": "PDF", "defaultChecked": true },
+    { "id": "Microsoft.VCRedist.2015+.x64", "source": "winget", "name": "Visual C++ (x64)", "category": "Runtime", "defaultChecked": true },
+    { "id": "Microsoft.VCRedist.2015+.x86", "source": "winget", "name": "Visual C++ (x86)", "category": "Runtime", "defaultChecked": true },
+    { "id": "CrystalDewWorld.CrystalDiskInfo", "source": "winget", "name": "CrystalDiskInfo", "category": "Hardware", "defaultChecked": false },
+    { "id": "CPUID.HWMonitor", "source": "winget", "name": "HWMonitor", "category": "Hardware", "defaultChecked": false }
+  ],
+  "driverTools": {
+    "sdio": "GlennDelahoy.SnappyDriverInstallerOrigin",
+    "ddu": "Wagnardsoft.DisplayDriverUninstaller",
+    "intelDsa": "Intel.IntelDriverAndSupportAssistant"
+  },
+  "rgbTools": {
+    "openrgb": "OpenRGB.OpenRGB",
+    "signalrgb": "WhirlwindFX.SignalRgb",
+    "nvcleanstall": "TechPowerUp.NVCleanstall"
+  },
+  "stressTools": [
+    { "id": "OCBase.OCCT.Personal", "source": "winget", "name": "OCCT Personal (CPU / RAM / GPU / PSU)" },
+    { "id": "REALiX.HWiNFO", "source": "winget", "name": "HWiNFO64 (ดูอุณหภูมิ / ไฟเลี้ยง)" },
+    { "id": "CrystalDewWorld.CrystalDiskInfo", "source": "winget", "name": "CrystalDiskInfo (สุขภาพ SSD/HDD)" },
+    { "id": "CrystalDewWorld.CrystalDiskMark", "source": "winget", "name": "CrystalDiskMark (เทสต์สปีดดิสก์)" },
+    { "id": "Geeks3D.FurMark.2", "source": "winget", "name": "FurMark 2 (เทสต์ความร้อน GPU)" }
+  ]
+}
