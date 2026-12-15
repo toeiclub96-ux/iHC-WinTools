@@ -310,12 +310,14 @@ function New-AppIcon {
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="TxtAppTitle" Text="iHC WinTools" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="ชุดเครื่องมือช่วยเหลือ ตรวจเช็ก และดูแล Windows 10 / 11 (ชี้เมาส์ค้างที่ปุ่มเพื่อดูทริกการใช้งาน)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="เครื่องมือช่วยตั้งค่า ตรวจอาการ และแก้ปัญหา Windows 10 / 11 (ชี้เมาส์ที่ปุ่มเพื่อดูวิธีใช้)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnManual" Content="คู่มือ" Style="{StaticResource CompactSecondaryBtn}" Margin="0,0,8,0"
+                            ToolTip="เปิดคู่มือการใช้งานสั้นๆ วิธีรีเซ็ต Windows และความหมายของแต่ละปุ่ม"/>
                     <Border Background="{StaticResource BgActiveNavBrush}" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="5" Padding="9,4" Margin="0,0,8,0">
-                        <TextBlock x:Name="TxtVersionBadge" Text="v1.5.0" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                        <TextBlock x:Name="TxtVersionBadge" Text="v1.6.0" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
                     </Border>
                     <Border Background="{StaticResource BgSidebarBrush}" BorderBrush="{StaticResource BorderControlBrush}" BorderThickness="1" CornerRadius="5" Padding="9,4">
                         <TextBlock x:Name="TxtModeBadge" Text="Local" FontSize="11.5" FontWeight="Medium" Foreground="{StaticResource TextSecondaryBrush}"/>
@@ -349,13 +351,13 @@ function New-AppIcon {
                     <StackPanel DockPanel.Dock="Bottom">
                         <Separator Margin="0,8,0,10" Background="{StaticResource BorderSubtleBrush}"/>
                         <Button x:Name="BtnRevertAll" Style="{StaticResource DangerBtn}" Margin="0,0,0,10"
-                                ToolTip="ยกเลิกการตั้งค่าทั้งหมดในหมวดตั้งค่าและแก้ค้างกลับเป็นค่าเริ่มต้นของ Windows (ต้องกรอก PIN ยืนยันก่อนทำ)">
+                                ToolTip="ยกเลิกเฉพาะการตั้งค่าที่ปรับไป (เช่น พลังงาน, ไอคอนหน้าจอ, UAC) กลับเป็นค่าเดิม — ไม่ลบไฟล์หรือโปรแกรมในเครื่อง (ต้องใส่ PIN)">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Path Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"
                                       Data="M 5,11 H 19 V 20 H 5 Z M 8,11 V 7 A 4,4 0 0 1 16,7 V 11"/>
-                                <TextBlock Text="คืนค่าเริ่มต้น Windows" VerticalAlignment="Center"/>
+                                <TextBlock Text="ยกเลิกการตั้งค่าที่ปรับไป" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         <TextBlock HorizontalAlignment="Center" Margin="0,2,0,0">
@@ -428,22 +430,22 @@ function New-AppIcon {
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="รายการตั้งค่าระบบพื้นฐาน (สร้างจุดคืนค่าระบบให้อัตโนมัติก่อนแก้ไข)" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="ตั้งค่ามาตรฐานคนไทยครบในคลิกเดียว ลดอาการปุ่มเปลี่ยนภาษาไม่ติดและปิดสิ่งกวนใจ" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
-                                <CheckBox x:Name="ChkLang" IsChecked="True" Content="ภาษาไทย/EN + ปุ่มตัวหนอน (~) + เวลาไทย UTC+7 + Region ไทย (พ.ศ.) + Non-Unicode ไทย"
-                                          ToolTip="เพิ่มแป้นพิมพ์ไทย-อังกฤษ ตั้งปุ่ม ~ สลับภาษา ตั้งเวลาไทยและภาษาไทยสำหรับโปรแกรมเก่า (แก้ปัญหาภาษาต่างดาว)"/>
-                                <CheckBox x:Name="ChkDesktop" IsChecked="True" Content="โชว์ไอคอน 4 ตัว (This PC, ถังขยะ, Control Panel, User's Files) + นามสกุลไฟล์ + เปิด This PC"
-                                          ToolTip="นำไอคอนสำคัญกลับมาวางหน้าจอ เปิดดูนามสกุลไฟล์ (.exe/.jpg) ป้องกันกดไฟล์หลอก และคงหน้าตา Windows 11 เดิมไว้"/>
-                                <CheckBox x:Name="ChkPerf" IsChecked="True" Content="High Performance + ปิดพักไฟ USB/PCIe + ปิด Fast Startup/MPO + ปิด Mouse Accel + ปิดโฆษณา/Widget/Startup OneDrive"
-                                          ToolTip="ลดอาการกระตุกเสียงช็อตจากโหมดประหยัดไฟ เมาส์นิ่งตรงมือ ปิดโฆษณา Start/Bing และปิดการเปิด OneDrive อัตโนมัติ"/>
-                                <CheckBox x:Name="ChkUAC" IsChecked="True" Content="ปิดหน้าต่างถาม UAC เป็น Never notify (คง EnableLUA=1 ให้แอป Store ใช้งานได้)"
-                                          ToolTip="ไม่ให้หน้าต่างถามยืนยัน Yes/No เด้งกวนใจเวลาเปิดโปรแกรมหรือแก้ตั้งค่า เหมาะกับเครื่องที่เจ้าของดูแลเอง"/>
-                                <TextBlock Text="หมายเหตุ: การปิด UAC เหมาะกับเครื่องที่ดูแลเอง และควรรีสตาร์ทเครื่อง 1 ครั้งหลังตั้งค่าเสร็จ" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="22,2,0,12"/>
+                                <TextBlock Text="ตั้งค่าพื้นฐานที่จำเป็น (สร้างจุดสำรองระบบให้ก่อนแก้)" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="ตั้งค่าภาษาไทย เวลา ไอคอนหน้าจอ และความลื่นของ Windows ครบในคลิกเดียว" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="ChkLang" IsChecked="True" Content="ตั้งภาษาไทย + ปุ่มตัวหนอน (~) เปลี่ยนภาษา + เวลาไทย + แก้โปรแกรมเก่าเป็นภาษาต่างดาว"
+                                          ToolTip="เพิ่มคีย์บอร์ดไทย-อังกฤษ ตั้งปุ่ม ~ สลับภาษา ตั้งเวลาไทย (UTC+7) และตั้งภาษาไทยสำหรับโปรแกรมเก่า (Non-Unicode)"/>
+                                <CheckBox x:Name="ChkDesktop" IsChecked="True" Content="โชว์ไอคอนหน้าจอ (This PC, ถังขยะ, Control Panel, โฟลเดอร์ผู้ใช้) + โชว์นามสกุลไฟล์"
+                                          ToolTip="นำไอคอนสำคัญมาวางหน้าจอ เปิดโชว์นามสกุลไฟล์ (.exe / .jpg) กันกดไฟล์ปลอม และเปิด Explorer หน้า This PC"/>
+                                <CheckBox x:Name="ChkPerf" IsChecked="True" Content="ปรับเครื่องลื่น ลดอาการกระตุก/เสียงช็อต + เมาส์นิ่ง + ปิดโฆษณา / Widget / OneDrive เปิดเอง"
+                                          ToolTip="ตั้ง High Performance, ปิดโหมดประหยัดไฟ USB/PCIe/MPO, ปิดเร่งความเร็วเมาส์, ปิดโฆษณา Start/Widget และปิด OneDrive เปิดเองตอนเปิดเครื่อง"/>
+                                <CheckBox x:Name="ChkUAC" IsChecked="True" Content="ไม่ต้องเด้งถาม Yes/No กวนใจเวลาเปิดโปรแกรม (ปิดแจ้งเตือน UAC)"
+                                          ToolTip="ปรับแถบ UAC ลงต่ำสุดเป็น Never notify ไม่ให้เด้งถามกวนใจ (คงความเข้ากันได้กับแอป Microsoft Store)"/>
+                                <TextBlock Text="หมายเหตุ: แนะนำให้รีสตาร์ทเครื่อง 1 ครั้งหลังตั้งค่าเสร็จ เพื่อให้ปุ่ม ~ และภาษาไทยทำงานครบ" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="22,2,0,12"/>
                                 <StackPanel Orientation="Horizontal">
                                     <Button x:Name="BtnApplySetup" Content="เริ่มตั้งค่าตามที่เลือก" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="สร้าง Restore Point แล้วตั้งค่าเฉพาะหัวข้อที่ติ๊กถูกไว้ด้านบนทั้งหมดในรอบเดียว"/>
-                                    <Button x:Name="BtnRestartExplorer" Content="รีสตาร์ท Explorer" Style="{StaticResource SecondaryBtn}"
-                                            ToolTip="ใช้รีเฟรชหน้าจอ Desktop และ Taskbar ทันทีเมื่อไอคอนหรือหน้าต่าง Explorer ค้าง"/>
+                                            ToolTip="สร้างจุดสำรองระบบ แล้วตั้งค่าเฉพาะหัวข้อที่ติ๊กถูกไว้ด้านบนทั้งหมดในรอบเดียว"/>
+                                    <Button x:Name="BtnRestartExplorer" Content="รีสตาร์ทหน้าจอ Explorer" Style="{StaticResource SecondaryBtn}"
+                                            ToolTip="ใช้รีเฟรชหน้าจอ Desktop และแถบ Taskbar ทันทีเมื่อไอคอนยังไม่ขึ้นหรือแถบล่างค้าง"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -451,7 +453,7 @@ function New-AppIcon {
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,2">
-                                    <TextBlock Text="ติดตั้งโปรแกรมพื้นฐานผ่าน Winget / ตัวติดตั้งแท้ (ต้องต่อเน็ต)" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <TextBlock Text="ติดตั้งโปรแกรมพื้นฐานอัตโนมัติ (ต้องต่อเน็ต)" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
                                         <Button x:Name="BtnAppsAll" Content="เลือกทั้งหมด" Style="{StaticResource CompactSecondaryBtn}" Margin="0,0,6,0"
                                                 ToolTip="ติ๊กเลือกโปรแกรมทุกตัวในรายการนี้"/>
@@ -459,10 +461,10 @@ function New-AppIcon {
                                                 ToolTip="ล้างการติ๊กเลือกทั้งหมด เพื่อเลือกเฉพาะตัวที่ต้องการ"/>
                                     </StackPanel>
                                 </DockPanel>
-                                <TextBlock Text="ติดตั้งอัตโนมัติไร้ของแถม (มีทั้ง UltraViewer, RustDesk และ Malwarebytes ให้ติ๊กเลือกในช่องเดียวกัน)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="โหลดติดตั้งจากแหล่งแท้โดยตรง ไม่มีของแถม (มี UltraViewer, RustDesk และ Malwarebytes ให้เลือกด้วย)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
                                 <UniformGrid x:Name="PanelBasicApps" Columns="2" Margin="0,0,0,12"/>
                                 <Button x:Name="BtnInstallApps" Content="ติดตั้งโปรแกรมที่เลือก" Style="{StaticResource PrimaryBtn}" HorizontalAlignment="Left"
-                                        ToolTip="เปิดหน้าต่างติดตั้งโปรแกรมที่ติ๊กไว้ทีละตัวแบบเงียบอัตโนมัติ (ต้องต่ออินเทอร์เน็ต)"/>
+                                        ToolTip="เปิดหน้าต่างดาวน์โหลดและติดตั้งโปรแกรมที่ติ๊กไว้ทีละตัวอัตโนมัติ (ต้องต่อเน็ต)"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -471,61 +473,61 @@ function New-AppIcon {
                 <!-- Panel 2: Admin Support & Quick Case Tools -->
                 <ScrollViewer x:Name="PanelAdmin" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="เครื่องมือแอดมินออนไลน์ &amp; แก้เคสด่วน" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="เครื่องมือแอดมิน &amp; แก้เคสด่วน" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <TextBlock Text="เช็กเคสลูกค้า &amp; สำรองระบบ (1 คลิก)" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="ดึงข้อมูลสเปก เช็กสิทธิ์เกม Valorant และสร้างจุดคืนค่า Windows ก่อนปรับแต่งเครื่อง" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="ก๊อปปี้สเปกส่งแชท เช็กสิทธิ์เข้าเกม Valorant และสร้างจุดสำรองก่อนแก้เครื่อง" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="3">
-                                    <Button x:Name="BtnCopySpec" Content="Copy สรุปสเปก 1 คลิก" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="ดึงสเปกสำคัญ (OS, เมนบอร์ด/BIOS, CPU, RAM+บัส, GPU+Driver, SSD, สถานะ Windows) ก๊อปปี้ลง Clipboard พร้อมแปะส่งแชททันที"/>
-                                    <Button x:Name="BtnCheckValorant" Content="เช็ก Valorant / TPM" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="ตรวจใน 3 วิว่า UEFI, Secure Boot, TPM 2.0, Core Isolation และ Windows License พร้อมเล่นเกมที่มีระบบกันโกง Vanguard หรือไม่"/>
-                                    <Button x:Name="BtnCreateRestore" Content="สร้าง Restore Point" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="สร้างจุดคืนค่าระบบ (System Restore Point) ไว้ย้อนกลับหากแก้ไขหรือลงไดรเวอร์แล้วเกิดปัญหา"/>
+                                    <Button x:Name="BtnCopySpec" Content="Copy สรุปสเปกส่งแชท (1 คลิก)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="ดึงรุ่น CPU, เมนบอร์ด, RAM+บัส, การ์ดจอ, SSD และ Windows ก๊อปปี้ไว้ใน Clipboard พร้อมกด Ctrl+V ส่งแชททันที"/>
+                                    <Button x:Name="BtnCheckValorant" Content="เช็กพร้อมเล่น Valorant / TPM" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="ตรวจใน 3 วินาทีว่าเปิด UEFI, Secure Boot, TPM 2.0 และ Activate Windows แล้วหรือยัง"/>
+                                    <Button x:Name="BtnCreateRestore" Content="สร้างจุดสำรองระบบ (Restore Point)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="สร้างจุดย้อนกลับของ Windows ไว้กันเหนียวก่อนลงไดรเวอร์หรือแก้ค่าระบบ"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="แก้เน็ตและ Proxy ด่วน ล้างไฟล์ขยะ &amp; รีโมทช่วยเหลือ" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="แก้ปัญหาเข้าเว็บไม่ได้ ติด Proxy ค้าง ปิงแกว่ง ไดรฟ์ C: เต็ม หรือเกมกระตุกจาก Cache โดยไม่แตะไฟล์งานส่วนตัว" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="แก้เน็ตพัง ล้างไฟล์ขยะ &amp; ลงโปรแกรมรีโมท" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="แก้เข้าเว็บไม่ได้ ติด Proxy ค้าง เพิ่มพื้นที่ไดรฟ์ C: โดยไม่ลบงานลูกค้า" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnNetReset" Content="รีเซ็ตเน็ต &amp; Proxy ด่วน (DNS/Winsock/IP)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ล้าง DNS Cache, รีเซ็ต Winsock/TCP-IP และล้างค่า Proxy (WinINET + WinHTTP) ที่ค้างจากการต่อ VPN หรือไวรัส แก้ปัญหาต่อเน็ตได้แต่เข้าเว็บไม่ได้"/>
-                                    <Button x:Name="BtnPingTest" Content="เช็ก Ping &amp; IP ออกเน็ต" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="โชว์ IP/DNS ปัจจุบันและยิง Ping ทดสอบออกเน็ตไป 8.8.8.8 และ 1.1.1.1 เพื่อดูว่าเน็ตหลุดหรือปิงกระโดด"/>
-                                    <Button x:Name="BtnCleanTemp" Content="ล้างขยะปลอดภัย (Temp + Shader Cache)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ลบเฉพาะไฟล์ขยะชั่วคราว (%TEMP%, Windows\Temp) และ GPU Shader Cache ช่วยคืนพื้นที่ไดรฟ์ C: และลดกระตุกหลังอัปไดรเวอร์ (ไม่แตะ Desktop/Documents)"/>
-                                    <Button x:Name="BtnInstUltraViewer" Content="ติดตั้ง UltraViewer (รีโมท)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ติดตั้งโปรแกรม UltraViewer ผ่าน Winget เพื่อใช้รีโมทช่วยเหลือลูกค้า"/>
-                                    <Button x:Name="BtnOpenRustDesk" Content="ติดตั้ง RustDesk อัตโนมัติ (ล่าสุด)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="ดึง RustDesk เวอร์ชันล่าสุดจาก GitHub ของผู้พัฒนาแล้วติดตั้งให้อัตโนมัติทันที"/>
+                                    <Button x:Name="BtnNetReset" Content="แก้เน็ตพัง / เข้าเว็บไม่ได้ (ล้างเน็ต + ปิด Proxy)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ล้าง DNS, รีเซ็ต Winsock/IP และปิด Proxy ที่ค้างจาก VPN หรือไวรัส แก้อาการต่อเน็ตได้แต่เข้าเว็บไม่ได้"/>
+                                    <Button x:Name="BtnPingTest" Content="เช็ก Ping และเลข IP" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ดูเลข IP/DNS ปัจจุบัน และยิง Ping ทดสอบออกเน็ตว่าหลุดหรือปิงกระโดดไหม"/>
+                                    <Button x:Name="BtnCleanTemp" Content="ล้างไฟล์ขยะเพิ่มพื้นที่ C: (ไม่ลบงาน)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ลบเฉพาะไฟล์ขยะชั่วคราว (Temp) และ Shader Cache ของการ์ดจอ ไม่แตะไฟล์บน Desktop/Documents"/>
+                                    <Button x:Name="BtnInstUltraViewer" Content="ติดตั้ง UltraViewer" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="โหลดและติดตั้ง UltraViewer อัตโนมัติสำหรับรีโมทช่วยเหลือลูกค้า"/>
+                                    <Button x:Name="BtnOpenRustDesk" Content="ติดตั้ง RustDesk (ล่าสุด)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="โหลดและติดตั้ง RustDesk เวอร์ชันล่าสุดอัตโนมัติ"/>
                                     <Button x:Name="BtnOpenWinUpdate" Content="เปิดหน้า Windows Update" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="เปิดหน้าตั้งค่า Windows Update เพื่อกดเช็กแพตช์หรือดูประวัติการอัปเดตล่าสุด"/>
+                                            ToolTip="เปิดหน้าอัปเดตของ Windows เพื่อกดเช็กแพตช์ล่าสุด"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="ปุ่มลัดเปิดหน้าต่างช่างด่วน" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="เปิดหน้าต่างระบบสำคัญของ Windows ที่แอดมินใช้บ่อยโดยไม่ต้องพิมพ์คำสั่งเอง" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="เปิดหน้าต่างช่างด่วน" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="ทางลัดเปิดหน้าต่างเช็กเครื่องของ Windows ที่แอดมินใช้บ่อย" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="3">
-                                    <Button x:Name="BtnOpenRel" Content="Reliability Monitor" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="เปิดกราฟประวัติวันและเวลาที่โปรแกรมแฮงก์หรือจอฟ้า อ่านง่ายกว่า Event Viewer เยอะ เหมาะเช็กย้อนหลังเวลาลูกค้าบอกว่าเพิ่งดับไป"/>
-                                    <Button x:Name="BtnOpenSound" Content="Sound Classic" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="เปิดหน้าตั้งค่าลำโพง/ไมโครโฟนแบบดั้งเดิม (mmsys.cpl) ใช้สลับอุปกรณ์หลักหรือปิดเสียงรบกวนได้ไว"/>
-                                    <Button x:Name="BtnOpenDevMgmt" Content="Device Manager" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="เปิดดูรายการฮาร์ดแวร์และเช็กเครื่องหมายตกใจสีเหลืองเมื่อไดรเวอร์ไม่ครบ"/>
-                                    <Button x:Name="BtnOpenDiskMgmt" Content="Disk Management" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="เปิดจัดการพาร์ติชัน Format หรือกำหนดตัวอักษรไดรฟ์ SSD/HDD ลูกใหม่ที่เพิ่งเสียบ"/>
-                                    <Button x:Name="BtnOpenNcpa" Content="Network Adapters" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="เปิดหน้าจัดการการ์ด LAN/Wi-Fi เพื่อตั้งค่า DNS หรือปิด-เปิดการ์ดเน็ต"/>
+                                    <Button x:Name="BtnOpenRel" Content="ดูกราฟวันคอมดับ/จอฟ้า" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="เปิด Reliability Monitor ดูกราฟย้อนหลังว่าโปรแกรมไหนแฮงก์หรือเครื่องดับวันไหน (อ่านง่ายกว่า Event Viewer)"/>
+                                    <Button x:Name="BtnOpenSound" Content="ตั้งค่าไมค์/ลำโพง (Sound)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="เปิดหน้าตั้งค่าเสียงแบบคลาสสิก (mmsys.cpl) ใช้สลับหูฟัง/ไมโครโฟนหลักได้ไว"/>
+                                    <Button x:Name="BtnOpenDevMgmt" Content="เช็กไดรเวอร์ (Device Manager)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="เปิดดูรายการอุปกรณ์และเช็กเครื่องหมายตกใจสีเหลืองเวลาไดรเวอร์ไม่ครบ"/>
+                                    <Button x:Name="BtnOpenDiskMgmt" Content="จัดการพาร์ติชัน (Disk)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="เปิด Disk Management ดูลูกดิสก์ Format หรือเปลี่ยนตัวอักษรไดรฟ์ใหม่"/>
+                                    <Button x:Name="BtnOpenNcpa" Content="ตั้งค่าการ์ดเน็ต (LAN/Wi-Fi)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="เปิดหน้าการ์ดแลนและ Wi-Fi เพื่อตั้งค่า DNS หรือรีเซ็ตการ์ดเน็ต"/>
                                     <Button x:Name="BtnOpenTaskMgr" Content="Task Manager" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="เปิดดูโปรแกรมที่กิน CPU/RAM/Disk สูงผิดปกติ และปิดโปรแกรมที่ค้าง"/>
+                                            ToolTip="เปิดดูโปรแกรมที่กิน CPU/RAM/Disk สูงผิดปกติ หรือสั่งปิดโปรแกรมที่ค้าง"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -533,29 +535,29 @@ function New-AppIcon {
                         <!-- Reset Windows Prep Card -->
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="เตรียมรีเซ็ต Windows ระยะไกล (ล้างเครื่อง + ข้ามหน้าตั้งค่า OOBE)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBlock Text="ล้างเครื่อง / รีเซ็ต Windows ระยะไกล (ข้ามหน้าเลือกประเทศและใส่เมล)" FontWeight="SemiBold" Margin="0,0,0,6"/>
                                 <Border Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,10">
-                                    <TextBlock Text="คำเตือนสำคัญ: ใช้สำหรับล้างเครื่องระยะไกล (ข้ามหน้าเลือกประเทศและข้ามใส่เมล สร้าง Local Admin ชื่อ User ไม่มีรหัสผ่าน และวาง iHC_WinTools.cmd รอหน้า Desktop ใหม่) — ข้อมูลทั้งหมดในเครื่องจะถูกลบถาวร!" FontSize="12" Foreground="#991B1B" TextWrapping="Wrap"/>
+                                    <TextBlock Text="ใช้ล้างเครื่องลง Windows ใหม่โดยไม่ต้องใช้แฟลชไดรฟ์ — ข้ามหน้าเลือกประเทศและข้ามใส่เมล สร้างผู้ใช้ชื่อ User (ไม่มีรหัส) ให้อัตโนมัติ *คำเตือน: ข้อมูลในเครื่องจะหายทั้งหมด!" FontSize="12" Foreground="#991B1B" TextWrapping="Wrap"/>
                                 </Border>
-                                <CheckBox x:Name="ChkResetAutoSetup" IsChecked="True" Content="ตั้งค่าหลังลง Windows อัตโนมัติหลังเข้า Desktop (ภาษาไทย/EN, ปุ่ม ~, เวลา, ไอคอน 4 ตัว, High Perf, UAC)"
-                                          ToolTip="สั่งรันชุดตั้งค่าหลังลง Windows ให้เองอัตโนมัติเมื่อเข้าหน้า Desktop ใหม่ครั้งแรก"/>
-                                <CheckBox x:Name="ChkResetUltraViewer" IsChecked="False" Content="ติดตั้ง UltraViewer อัตโนมัติหลังเข้า Desktop (ต้องต่อสาย LAN ไว้)"
-                                          ToolTip="สั่งโหลดและติดตั้ง UltraViewer อัตโนมัติหลังรีเซ็ตเสร็จ (ทำงานเมื่อมีเน็ต/ต่อสาย LAN)"/>
-                                <CheckBox x:Name="ChkResetRustDesk" IsChecked="False" Content="ติดตั้ง RustDesk อัตโนมัติหลังเข้า Desktop (ต้องต่อสาย LAN ไว้)"
-                                          ToolTip="สั่งโหลดและติดตั้ง RustDesk เวอร์ชันล่าสุดอัตโนมัติหลังรีเซ็ตเสร็จ (ทำงานเมื่อมีเน็ต/ต่อสาย LAN)"/>
+                                <CheckBox x:Name="ChkResetAutoSetup" IsChecked="True" Content="ตั้งค่าหลังลง Windows ให้อัตโนมัติทันทีเมื่อเข้าหน้าจอใหม่"
+                                          ToolTip="ตั้งภาษาไทย, ปุ่ม ~, เวลาไทย, ไอคอน 4 ตัว, ความลื่น และปิด UAC ให้อัตโนมัติหลังรีเซ็ตเสร็จ"/>
+                                <CheckBox x:Name="ChkResetUltraViewer" IsChecked="False" Content="ลง UltraViewer ให้อัตโนมัติหลังเข้าหน้าจอ (ต้องเสียบสาย LAN)"
+                                          ToolTip="โหลดและติดตั้ง UltraViewer อัตโนมัติหลังรีเซ็ตเสร็จ (ทำงานเมื่อมีเน็ต/ต่อสาย LAN)"/>
+                                <CheckBox x:Name="ChkResetRustDesk" IsChecked="False" Content="ลง RustDesk ให้อัตโนมัติหลังเข้าหน้าจอ (ต้องเสียบสาย LAN)"
+                                          ToolTip="โหลดและติดตั้ง RustDesk อัตโนมัติหลังรีเซ็ตเสร็จ (ทำงานเมื่อมีเน็ต/ต่อสาย LAN)"/>
                                 <UniformGrid Columns="2" Margin="0,8,0,0">
                                     <Button x:Name="BtnPrepReset" Style="{StaticResource DangerBtn}" Margin="0,0,8,0"
-                                            ToolTip="ตรวจ WinRE และ BitLocker -> วางไฟล์ข้าม OOBE ใน C:\Recovery\AutoApply -> เปิดหน้า Reset ให้ลูกค้ากดยืนยัน (ต้องกรอก PIN)">
+                                            ToolTip="เช็กความพร้อมเครื่อง -> วางไฟล์ข้ามหน้าตั้งค่า -> เปิดหน้า Reset ของ Windows ให้กดยืนยัน (ต้องใส่ PIN)">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"
                                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8"
                                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"
                                                   Data="M 5,11 H 19 V 20 H 5 Z M 8,11 V 7 A 4,4 0 0 1 16,7 V 11"/>
-                                            <TextBlock Text="เตรียมรีเซ็ต Windows (ข้าม OOBE + เปิดหน้า Reset)" VerticalAlignment="Center"/>
+                                            <TextBlock Text="ล้างเครื่องรีเซ็ต Windows (ข้ามหน้าตั้งค่า)" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
-                                    <Button x:Name="BtnClearResetPrep" Content="ล้างไฟล์เตรียม Reset (AutoApply)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="ใช้ลบไฟล์ข้าม OOBE ที่ฝากไว้ใน C:\Recovery\AutoApply ออกให้สะอาด กรณีกดเตรียมไว้แล้วเปลี่ยนใจไม่รีเซ็ต"/>
+                                    <Button x:Name="BtnClearResetPrep" Content="ยกเลิกการเตรียมล้างเครื่อง (ถ้าเปลี่ยนใจ)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="ลบไฟล์ที่เตรียมไว้ใน C:\Recovery\AutoApply ออกให้สะอาด หากกดเตรียมไว้แล้วเปลี่ยนใจไม่รีเซ็ต"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -565,60 +567,60 @@ function New-AppIcon {
                 <!-- Panel 3: Drivers & RGB -->
                 <ScrollViewer x:Name="PanelDriver" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="จัดการไดรเวอร์ &amp; ซอฟต์แวร์ปรับไฟ RGB" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="จัดการไดรเวอร์ &amp; ปรับไฟ RGB" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <TextBlock Text="จัดการไดรเวอร์ &amp; ล้างไดรเวอร์การ์ดจอ (ไม่ชน Windows Update)" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="เลือกใช้งานตามอาการได้ทันที (สำหรับเครื่องลงใหม่แนะนำดึงจาก Windows Update -&gt; ค่ายแท้ -&gt; ล็อกกัน WU ทับ)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="ลงไดรเวอร์ให้ครบและนิ่ง หรือล้างไดรเวอร์การ์ดจอเก่าออกให้หมดจด" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnScanHW" Content="เช็กฮาร์ดแวร์ &amp; ไดรเวอร์ที่ขาด" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="สแกนรุ่นเมนบอร์ด/CPU/การ์ดจอ และตรวจว่ามีอุปกรณ์ไหนขาดไดรเวอร์ (เครื่องหมายตกใจ) พร้อมเช็กสถานะล็อก WU"/>
-                                    <Button x:Name="BtnWuDrivers" Content="ดึงไดรเวอร์ผ่าน Windows Update" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ให้ Windows Update ดึงไดรเวอร์พื้นฐานที่ผ่านรับรอง (LAN/Wi-Fi/Audio/Bluetooth) มาติดตั้งอัตโนมัติ ปลอดภัยไม่ชนกัน"/>
-                                    <Button x:Name="BtnAutoVendor" Content="เปิด/ลงตัวอัปเดตค่ายแท้ (NV/AMD/Intel)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ตรวจค่ายการ์ดจอ/CPU แล้วเปิดหน้าโหลด NVIDIA App / AMD Auto-Detect หรือลง Intel Driver Assistant จากผู้ผลิตโดยตรง"/>
-                                    <Button x:Name="BtnBackupDrv" Content="แบ็กอัปไดรเวอร์ลง Desktop" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ดึงไดรเวอร์ทั้งหมดในเครื่องไปเก็บที่ Desktop\Driver_Backup ช่วยชีวิตเวลาล้างเครื่องลง Windows ใหม่แล้วการ์ด Wi-Fi/LAN หาย สามารถชี้กลับมาลงได้ทันที"/>
-                                    <Button x:Name="BtnLockWu" Content="ล็อกกัน WU ทับไดรเวอร์" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ป้องกัน Windows Update แอบถอยเวอร์ชันไดรเวอร์การ์ดจอทีหลัง (ยังรับแพตช์ความปลอดภัย Windows ตามปกติ)"/>
-                                    <Button x:Name="BtnUnlockWu" Content="ปลดล็อก WU (คืนค่าเดิม)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="เปิดให้ Windows Update กลับมาค้นหาและอัปเดตไดรเวอร์ได้ตามเดิมเมื่อต้องการ"/>
-                                    <Button x:Name="BtnInstSdio" Content="ลง SDIO (Snappy Driver Origin)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ติดตั้ง Snappy Driver Installer Origin ฟรี ไม่มีโฆษณา ใช้สแกนหาไดรเวอร์ลึกตาม Hardware ID สำหรับเครื่องหาไดรเวอร์ยากหรือทำชุดออฟไลน์"/>
-                                    <Button x:Name="BtnGpuQuickReset" Content="รีเซ็ตการ์ดจอ &amp; ล้าง Shader (ไว ไม่ต้องรีบูต)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="รีสตาร์ทไดรเวอร์การ์ดจอผ่านระบบ Windows และล้าง GPU Shader Cache แก้อาการภาพค้าง/จอดำชั่วคราว/เกมกระตุกหลังอัปไดรเวอร์"/>
+                                    <Button x:Name="BtnScanHW" Content="เช็กสเปกและไดรเวอร์ที่ขาด" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="เช็กชื่อเมนบอร์ด/CPU/การ์ดจอ ตรวจหาอุปกรณ์ที่ขาดไดรเวอร์ และดูว่าล็อกกัน Windows Update ทับอยู่ไหม"/>
+                                    <Button x:Name="BtnWuDrivers" Content="โหลดไดรเวอร์พื้นฐานอัตโนมัติ (ปลอดภัย)" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ให้ Windows Update โหลดไดรเวอร์พื้นฐานที่ผ่านรับรอง (LAN/Wi-Fi/เสียง/Bluetooth) มาติดตั้งให้ครบ ไม่ชนกัน"/>
+                                    <Button x:Name="BtnAutoVendor" Content="เปิดหน้าโหลดไดรเวอร์ค่ายแท้ (NV/AMD/Intel)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ตรวจค่ายการ์ดจอ/CPU แล้วเปิดหน้าโหลดจากผู้ผลิตโดยตรง (NVIDIA App / AMD / Intel)"/>
+                                    <Button x:Name="BtnBackupDrv" Content="สำรองไดรเวอร์เก็บไว้ที่ Desktop" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="แบ็กอัปไดรเวอร์ทั้งหมดในเครื่องไปที่ Desktop\Driver_Backup กันกรณีลง Windows ใหม่แล้วไม่มีเน็ต/Wi-Fi หาย"/>
+                                    <Button x:Name="BtnLockWu" Content="กัน Windows แอบทับไดรเวอร์การ์ดจอ" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="หยุดไม่ให้ Windows Update แอบถอยเวอร์ชันไดรเวอร์การ์ดจอทีหลัง (ยังอัปเดตความปลอดภัย Windows ปกติ)"/>
+                                    <Button x:Name="BtnUnlockWu" Content="เปิดให้ Windows อัปเดตไดรเวอร์ตามเดิม" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ปลดล็อกให้ Windows Update กลับมาโหลดไดรเวอร์ได้ตามปกติ"/>
+                                    <Button x:Name="BtnInstSdio" Content="ลง SDIO (หาไดรเวอร์ลึก)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ติดตั้ง Snappy Driver Installer Origin ฟรี ไม่มีโฆษณา ใช้หาไดรเวอร์รุ่นเก่าหรือหายาก"/>
+                                    <Button x:Name="BtnGpuQuickReset" Content="รีเซ็ตการ์ดจอ + ล้างแคชภาพ (ไว ไม่ต้องรีบูต)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="รีสตาร์ทไดรเวอร์การ์ดจอและล้าง Shader Cache แก้อาการภาพค้างหรือเกมกระตุกหลังอัปเดต"/>
                                     <Button x:Name="BtnGpuDeepClean" Style="{StaticResource DangerBtn}" Margin="0,0,8,0"
-                                            ToolTip="ลง/เปิด Display Driver Uninstaller (DDU) และเลือกให้รีสตาร์ทเข้า Safe Mode เพื่อล้างไดรเวอร์การ์ดจอเก่าทิ้งให้เกลี้ยง (ต้องใส่ PIN ยืนยัน)">
+                                            ToolTip="ลง/เปิด DDU และตั้งบูตเข้า Safe Mode เพื่อล้างไดรเวอร์การ์ดจอเก่าออกให้เกลี้ยง (ต้องใส่ PIN)">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"
                                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8"
                                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"
                                                   Data="M 5,11 H 19 V 20 H 5 Z M 8,11 V 7 A 4,4 0 0 1 16,7 V 11"/>
-                                            <TextBlock Text="ล้างไดรเวอร์การ์ดจอแบบ DDU (Safe Mode)" VerticalAlignment="Center"/>
+                                            <TextBlock Text="ล้างไดรเวอร์การ์ดจอเก่าให้เกลี้ยง (DDU)" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
-                                    <Button x:Name="BtnExitSafeMode" Content="ออกจาก Safe Mode กลับ Windows ปกติ" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="ลบคำสั่งบูต Safe Mode ออก (bcdedit /deletevalue safeboot) ใช้กดหลังจากล้าง DDU ใน Safe Mode เสร็จแล้วต้องการบูตกลับโหมดปกติ"/>
+                                    <Button x:Name="BtnExitSafeMode" Content="ออกจาก Safe Mode กลับเข้า Windows ปกติ" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="กดเมื่อล้าง DDU ใน Safe Mode เสร็จแล้วต้องการให้เครื่องบูตกลับ Windows โหมดปกติ"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="ปรับไฟ RGB &amp; ซอฟต์แวร์เมนบอร์ด / การ์ดจอสะอาด" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBlock Text="โปรแกรมปรับไฟ RGB &amp; ซอฟต์แวร์เมนบอร์ด" FontWeight="SemiBold" Margin="0,0,0,6"/>
                                 <Border Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,10">
-                                    <TextBlock Text="คำแนะนำ: ควรเลือกใช้โปรแกรมปรับไฟ RGB เพียงตัวเดียว ห้ามลงหลายค่ายซ้อนกันเพราะอาจแย่งคุม RAM จนเครื่องค้างหรือเสียงช็อต" FontSize="12" Foreground="#92400E" TextWrapping="Wrap"/>
+                                    <TextBlock Text="คำแนะนำ: ควรเลือกใช้โปรแกรมปรับไฟ RGB แค่ตัวเดียว ห้ามลงหลายค่ายซ้อนกันเพราะอาจแย่งคุม RAM จนคอมค้างหรือเสียงช็อต" FontSize="12" Foreground="#92400E" TextWrapping="Wrap"/>
                                 </Border>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnOpenRgb" Content="ติดตั้ง OpenRGB (แนะนำ - เบา)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="โปรแกรมคุมไฟ RGB ตัวเดียวจบ กินสเปกน้อย ไม่มีโฆษณา และไม่แย่งทรัพยากรเครื่องจนเสียงช็อต"/>
-                                    <Button x:Name="BtnSignalRgb" Content="ติดตั้ง SignalRGB (เอฟเฟกต์ครบ)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="โปรแกรมซิงก์ไฟ RGB ข้ามค่าย (เช่น คีย์บอร์ด+RAM+การ์ดจอ) เหมาะสำหรับสายแต่งเอฟเฟกต์ไฟวิ่งต่อเนื่อง"/>
-                                    <Button x:Name="BtnNvClean" Content="ติดตั้ง NVCleanstall (ไดรเวอร์ NV สะอาด)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="เครื่องมือเลือกติดตั้งไดรเวอร์ NVIDIA เฉพาะส่วนที่จำเป็น ตัดส่วนเกินและ Telemetry ออก ช่วยให้เครื่องเบาและเสถียรขึ้น"/>
-                                    <Button x:Name="BtnMbSoftware" Content="ตรวจเมนบอร์ด &amp; เปิดเว็บค่ายแท้" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="อ่านยี่ห้อเมนบอร์ดในเครื่องแล้วเปิดหน้าโหลดซอฟต์แวร์แท้ (ASUS Armoury Crate / MSI Center / GIGABYTE Control Center / ASRock)"/>
+                                    <Button x:Name="BtnOpenRgb" Content="ลง OpenRGB (แนะนำ - เบาเครื่อง)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="คุมไฟ RGB ทุกชิ้นในโปรแกรมเดียว กินสเปกน้อย ไม่มีโฆษณา และไม่ทำให้เสียงช็อต"/>
+                                    <Button x:Name="BtnSignalRgb" Content="ลง SignalRGB (เอฟเฟกต์ไฟสวย)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ซิงก์เอฟเฟกต์ไฟวิ่งข้ามค่าย (คีย์บอร์ด + RAM + การ์ดจอ)"/>
+                                    <Button x:Name="BtnNvClean" Content="ลง NVCleanstall (ไดรเวอร์ NVIDIA สะอาด)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="ติดตั้งไดรเวอร์ NVIDIA เฉพาะส่วนที่จำเป็น ตัดของแถมออกให้เครื่องลื่นขึ้น"/>
+                                    <Button x:Name="BtnMbSoftware" Content="เปิดหน้าโหลดโปรแกรมเมนบอร์ดแท้" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="เช็กยี่ห้อเมนบอร์ดแล้วเปิดเว็บโหลดของค่ายแท้ (ASUS / MSI / GIGABYTE / ASRock)"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -628,46 +630,46 @@ function New-AppIcon {
                 <!-- Panel 4: Freeze, Audio & Gaming Fixes -->
                 <ScrollViewer x:Name="PanelFreeze" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="แก้ปัญหาคอมค้าง เสียงช็อต ระบบ Windows &amp; ปัญหาเกม" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="แก้ค้าง เสียงช็อต ระบบ Windows &amp; ปัญหาเกม" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="แก้คอมค้าง กระตุก เสียงช็อต และซ่อมระบบ Windows" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="ช่วยตัดปัญหา DPC Latency พุ่ง, เสียงหาย/ไมค์ช็อต, Store พัง, เวลาเพี้ยน และไฟล์ระบบเสียหาย" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="แก้คอมค้าง กระตุก เสียงช็อต และซ่อม Windows" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="แก้ปัญหาภาพกระตุก เสียงแตก/ไมค์ช็อต โหลด Store ไม่ได้ เวลาเพี้ยน และซ่อมไฟล์ Windows" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnFreezeFull" Content="แก้ค้าง + เสียงช็อต + ซ่อม Windows (DISM/SFC)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="สร้าง Restore Point แล้วปิด USB/PCIe Sleep, Fast Startup, MPO + รีสตาร์ทเสียง + ซ่อมไฟล์ Windows (5-15 นาที) + สร้าง Log"/>
-                                    <Button x:Name="BtnFreezeQuick" Content="แก้ค้าง + เสียงช็อต (ชุดไว 5 วิ)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="สร้าง Restore Point แล้วแก้ค่าพลังงาน, MPO, Fast Startup และรีสตาร์ทเสียงแบบเร่งด่วนโดยไม่รอ DISM/SFC"/>
-                                    <Button x:Name="BtnAudioReset" Content="รีเซ็ตระบบเสียง &amp; ไมค์ (Audio Reset)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="รีสตาร์ทบริการเสียง Windows (Audiosrv / AudioEndpointBuilder) แล้วเปิดหน้าตั้งค่าเสียง Classic เพื่อเช็กไมค์/หูฟัง"/>
-                                    <Button x:Name="BtnFixStore" Content="ซ่อม Microsoft Store &amp; แอปติดเครื่อง" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ล้าง Cache Microsoft Store (wsreset) และลงทะเบียนแอป Store ใหม่ แก้อาการโหลดเกม Xbox/Store ค้างหรือเปิดแอปไม่ออก"/>
-                                    <Button x:Name="BtnSyncTime" Content="ซิงก์เวลาเครื่องใหม่ (แก้ SSL / Anti-Cheat)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="ตั้งโซนเวลาไทย (UTC+7) และบังคับซิงก์เวลาจากเซิร์ฟเวอร์ แก้ปัญหาเข้าเว็บขึ้นเวลาผิด, Steam/Discord ไม่เชื่อมต่อ หรือเกมกันโกงเด้ง"/>
-                                    <Button x:Name="BtnFreezeDiag" Content="เก็บ Log วินิจฉัยค้าง/เสียงช็อต (Desktop)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="ดึงข้อมูลสเปกและ Event Error ค้าง/การ์ดจอ/SSD ไว้ใน Desktop\PC_Freeze_Diag.txt โดยไม่แก้ไขค่าใดๆ"/>
+                                    <Button x:Name="BtnFreezeFull" Content="แก้ค้าง เสียงช็อต + ซ่อมไฟล์ Windows (ครบชุด)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ปิดโหมดพักไฟ USB/PCIe/MPO + รีสตาร์ทเสียง + ซ่อมไฟล์ Windows (DISM/SFC ใช้เวลา 5-15 นาที) + เก็บ Log"/>
+                                    <Button x:Name="BtnFreezeQuick" Content="แก้ค้าง เสียงช็อตแบบไว (5 วินาที)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="แก้เฉพาะค่าพลังงาน, MPO, Fast Startup และรีสตาร์ทเสียงแบบรวดเร็ว ไม่ต้องรอซ่อมไฟล์ Windows"/>
+                                    <Button x:Name="BtnAudioReset" Content="รีเซ็ตระบบเสียงและไมโครโฟน" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="รีสตาร์ทระบบเสียง Windows ใหม่ แล้วเปิดหน้าตั้งค่าลำโพง/ไมค์ขึ้นมาให้เช็กทันที"/>
+                                    <Button x:Name="BtnFixStore" Content="ซ่อม Microsoft Store โหลดไม่ได้" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ล้างแคช Store (wsreset) และซ่อมแอป Microsoft Store เวลากดโหลดเกมหรือแอปแล้วค้าง"/>
+                                    <Button x:Name="BtnSyncTime" Content="ปรับเวลาเครื่องให้ตรง (แก้เข้าเว็บ/เกมไม่ได้)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="ตั้งเวลาไทย (UTC+7) และซิงก์เวลาให้ตรง แก้ปัญหาเว็บขึ้นไม่ปลอดภัย, Discord/Steam หลุด หรือระบบกันโกงเด้ง"/>
+                                    <Button x:Name="BtnFreezeDiag" Content="เก็บไฟล์ Log อาการค้างไว้หน้า Desktop" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="ดึงข้อมูลสเปกและ Error ค้าง/การ์ดจอ/SSD ไว้ใน Desktop\PC_Freeze_Diag.txt โดยไม่แก้ค่าในเครื่อง"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="แก้ปัญหาเกมโดยเฉพาะ (FPS ตก / จอฟ้า / เปิดเกมไม่ขึ้น / Anti-Cheat)" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="แก้ครบเคสเปิดเกมขึ้นขาดไฟล์ dll, FPS ดรอปจากโปรแกรมอัดจอ, HAGS ชนเกม, หรือสลับไปใช้การ์ดจอออนบอร์ด" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="แก้ปัญหาเกมโดยเฉพาะ (เปิดไม่ขึ้น / FPS ตก / จอกระตุก)" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="แก้เปิดเกมขึ้นขาดไฟล์ .dll, FPS ดรอปจากอัดหน้าจอ, กระตุกตอนสตรีม หรือเกมสลับไปใช้การ์ดจอออนบอร์ด" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnGameRuntimes" Content="ลงชุด Runtime เกมครบ (DirectX + VC++ + .NET 8)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ติดตั้ง DirectX, Visual C++ (x64/x86) และ .NET Desktop Runtime 8 ครบชุด แก้อาการเปิดเกมไม่ได้หรือขึ้นขาดไฟล์ .dll"/>
-                                    <Button x:Name="BtnGameGpuReset" Content="รีเซ็ตการ์ดจอ &amp; ล้าง Shader Cache" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ล้าง DirectX / NVIDIA / AMD Shader Cache และรีสตาร์ทไดรเวอร์การ์ดจอ แก้อาการเกมกระตุกช่วงเข้าแมตช์หรือภาพเพี้ยน"/>
-                                    <Button x:Name="BtnDisableGameDvr" Content="ปิด Xbox Game Bar / อัดจอเบื้องหลัง" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="ปิดระบบอัดวิดีโอเกมเบื้องหลัง (Game DVR) ของ Windows ช่วยลดอาการ FPS ตก เฟรมไทม์แกว่ง และ Input Lag ในเกม"/>
-                                    <Button x:Name="BtnToggleHags" Content="สลับ HAGS (ปิด/เปิด GPU Scheduling)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="สลับ Hardware-Accelerated GPU Scheduling (HwSchMode): ปิดเพื่อแก้เกมเก่า/OBS กระตุก หรือเปิดเพื่อใช้ DLSS Frame Gen (มีผลหลังรีสตาร์ท)"/>
-                                    <Button x:Name="BtnOpenGraphics" Content="เปิดตั้งค่าเลือกการ์ดจอแยกสำหรับเกม" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="เปิดหน้า Windows Graphics Settings เพื่อบังคับให้เกมใช้การ์ดจอแยก High Performance แทนการ์ดจอออนบอร์ด"/>
-                                    <Button x:Name="BtnGameCheckVal" Content="เช็กพร้อมเล่น Valorant / Secure Boot / TPM" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="ตรวจความพร้อม UEFI, Secure Boot, TPM 2.0 และ HVCI สำหรับเกมที่ใช้ระบบกันโกง Vanguard"/>
+                                    <Button x:Name="BtnGameRuntimes" Content="แก้เปิดเกมไม่ได้ / ขาดไฟล์ .dll (ลงไฟล์เสริมเกมครบ)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ติดตั้ง DirectX + Visual C++ (x64/x86) + .NET 8 ครบชุด แก้ปัญหาเปิดเกมแล้วเด้งถามหาไฟล์ .dll"/>
+                                    <Button x:Name="BtnGameGpuReset" Content="รีเซ็ตการ์ดจอ + ล้างแคชเกม (แก้ FPS ตก)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="ล้างแคชการ์ดจอ (Shader Cache) และรีสตาร์ทไดรเวอร์การ์ดจอ แก้เกมกระตุกช่วงเข้าแมตช์"/>
+                                    <Button x:Name="BtnDisableGameDvr" Content="ปิดตัวอัดหน้าจอเกมเบื้องหลัง (Game DVR)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="ปิดระบบอัดคลิปเกมอัตโนมัติของ Windows ช่วยให้ FPS นิ่งขึ้นและลดอาการหน่วง"/>
+                                    <Button x:Name="BtnToggleHags" Content="สลับโหมดเร่งการ์ดจอ (HAGS) แก้เกม/OBS กระตุก" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="กดสลับเปิด/ปิด GPU Scheduling: ปิดเพื่อแก้เกมเก่า/OBS กระตุก หรือเปิดเพื่อใช้ DLSS Frame Gen (มีผลหลังรีสตาร์ท)"/>
+                                    <Button x:Name="BtnOpenGraphics" Content="ตั้งค่าบังคับให้เกมใช้การ์ดจอแยก" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="เปิดหน้าตั้งค่า Graphics ของ Windows เพื่อเลือกให้เกมรันบนการ์ดจอแยก High Performance"/>
+                                    <Button x:Name="BtnGameCheckVal" Content="เช็กพร้อมเล่น Valorant / TPM" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="เช็ก UEFI, Secure Boot และ TPM 2.0 สำหรับเกมที่มีระบบกันโกง Vanguard"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -677,21 +679,21 @@ function New-AppIcon {
                 <!-- Panel 5: Health & Stress Test -->
                 <ScrollViewer x:Name="PanelHealth" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="เช็กสเปกเครื่อง สุขภาพอุปกรณ์ &amp; เทสต์ความเสถียร" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="เช็กสเปก &amp; เทสต์เครื่อง" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="ตรวจเช็กสเปกและทดสอบอัตโนมัติ" FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                <TextBlock Text="ช่วยตรวจสอบสุขภาพ SSD, ประวัติจอฟ้า/Error และวัดความเร็วพื้นฐานของเครื่องก่อนส่งเทสต์หนัก" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                                <TextBlock Text="ตรวจสุขภาพเครื่องและทดสอบความเร็วอัตโนมัติ" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                <TextBlock Text="เช็กสุขภาพ/อุณหภูมิ SSD, ประวัติจอฟ้า และทดสอบความเร็วพื้นฐานของเครื่อง" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="BtnHealthReport" Content="สร้างรายงานสเปก + สุขภาพ SSD + Error" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
-                                            ToolTip="สร้างไฟล์ PC_Health_Report.txt รวมสเปก RAM แยกแถว/บัส, สุขภาพและอุณหภูมิ SSD, แบตเตอรี่ และ Error จอฟ้า/ค้างใน 10 วินาที"/>
-                                    <Button x:Name="BtnQuickBench" Content="Quick Auto-Test (CPU / RAM / Disk 1-2 นาที)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
-                                            ToolTip="ใช้ตัวทดสอบมาตรฐานของ Windows (winsat) ทดสอบความเร็ว CPU, RAM และ Disk C: แล้วสรุปผลลงไฟล์อัตโนมัติ"/>
-                                    <Button x:Name="BtnChkdsk" Content="สแกนดิสก์ C: ออนไลน์ (chkdsk /scan)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
-                                            ToolTip="ตรวจความสมบูรณ์ของระบบไฟล์ไดรฟ์ C: แบบปลอดภัย ไม่ต้องรีสตาร์ทเครื่อง"/>
-                                    <Button x:Name="BtnMdsched" Content="เปิดตัวเช็ก RAM ของ Windows (mdsched)" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
-                                            ToolTip="เปิดตัวทดสอบ RAM ในตัว Windows (สามารถเลือก Restart เพื่อสแกน RAM อย่างละเอียดก่อนเข้า Windows ได้)"/>
+                                    <Button x:Name="BtnHealthReport" Content="สร้างรายงานสเปก + สุขภาพ SSD + จอฟ้า" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"
+                                            ToolTip="สร้างไฟล์ PC_Health_Report.txt หน้า Desktop รวมสเปก RAM แยกแถว, สุขภาพ/อุณหภูมิ SSD, แบต และ Error จอฟ้า"/>
+                                    <Button x:Name="BtnQuickBench" Content="เทสต์ความเร็ว CPU / RAM / SSD อัตโนมัติ" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"
+                                            ToolTip="รันตัวเทสต์มาตรฐานของ Windows (1-2 นาที) เพื่อดูคะแนน CPU, RAM และสปีดไดรฟ์ C:"/>
+                                    <Button x:Name="BtnChkdsk" Content="สแกนซ่อมไฟล์ไดรฟ์ C: (ปลอดภัย ไม่ต้องรีบูต)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="ตรวจความสมบูรณ์ของไฟล์ระบบบนไดรฟ์ C: โดยไม่ต้องปิดเครื่อง"/>
+                                    <Button x:Name="BtnMdsched" Content="เปิดตัวเช็ก RAM ของ Windows" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,0"
+                                            ToolTip="เปิดตัวทดสอบ RAM ในตัว Windows (สามารถเลือก Restart เพื่อเช็ก RAM อย่างละเอียดก่อนเข้า Windows ได้)"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -699,7 +701,7 @@ function New-AppIcon {
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,2">
-                                    <TextBlock Text="ติดตั้งโปรแกรม Stress Test ระดับช่าง (Winget)" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <TextBlock Text="ติดตั้งโปรแกรมเทสต์หนักระดับช่าง (ต้องต่อเน็ต)" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     <Button x:Name="BtnStressAll" Content="ติดตั้งครบทั้ง 5 ตัว" Style="{StaticResource CompactPrimaryBtn}" DockPanel.Dock="Right" HorizontalAlignment="Right"
                                             ToolTip="ติดตั้งโปรแกรมเทสต์ครบชุด (OCCT + HWiNFO64 + CrystalDiskInfo + CrystalDiskMark + FurMark 2) รวดเดียว"/>
                                 </DockPanel>
@@ -744,6 +746,7 @@ $TxtVersionBadge = $Window.FindName('TxtVersionBadge')
 $TxtModeBadge = $Window.FindName('TxtModeBadge')
 $TxtSysSummary = $Window.FindName('TxtSysSummary')
 $PanelAlertPills = $Window.FindName('PanelAlertPills')
+$BtnManual = $Window.FindName('BtnManual')
 $BtnRefreshSummary = $Window.FindName('BtnRefreshSummary')
 $BtnRevertAll = $Window.FindName('BtnRevertAll')
 $RunCreditPrefix = $Window.FindName('RunCreditPrefix')
@@ -778,6 +781,84 @@ function Write-AppLog {
     $TxtLog.ScrollToEnd()
 }
 
+function Show-ManualDialog {
+    [string]$manualXaml = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="คู่มือการใช้งาน iHC WinTools"
+        Width="660" Height="580" MinWidth="540" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="#F8FAFC" Foreground="#0F172A"
+        FontFamily="Segoe UI, Leelawadee UI" FontSize="13">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="18,12">
+            <StackPanel>
+                <TextBlock x:Name="TxtManualHeader" Text="คู่มือการใช้งาน iHC WinTools v1.6.0" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="สรุปวิธีใช้งานแต่ละหมวด แบบสั้น กระชับ อ่านจบใน 1 นาที" FontSize="12" Foreground="#475569"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,14">
+            <StackPanel>
+                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="1. สรุป 5 เมนูด้านซ้าย (เอาไว้ทำอะไรบ้าง)" FontWeight="Bold" Foreground="#0067C0" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#1E293B">
+                            • ตั้งค่าหลังลง Windows: ตั้งภาษาไทย, ปุ่ม ~, เวลาไทย, โชว์ไอคอน 4 ตัว, ปิดโฆษณา และลงโปรแกรมพื้นฐาน (Chrome, LINE, Discord, UltraViewer, RustDesk, Malwarebytes)&#x0a;• แอดมิน &amp; แก้เคสด่วน: Copy สเปก 1 คลิก, เช็ก Valorant/TPM, แก้เน็ต/Proxy, ล้างขยะ C:, ทางลัดหน้าต่างช่าง และเตรียมล้างเครื่องรีเซ็ต Windows&#x0a;• ไดรเวอร์ &amp; ปรับไฟ RGB: เช็กของขาด, โหลดผ่าน Windows Update, กัน WU ทับไดรเวอร์, ล้างไดรเวอร์การ์ดจอ DDU และลงโปรแกรมปรับไฟ RGB (ควรใช้แค่ตัวเดียว)&#x0a;• แก้ค้าง เสียงช็อต &amp; เกม: ปิดพักไฟ/MPO, ซ่อมไฟล์ Windows, รีเซ็ตเสียง, ซ่อม Store, ซิงก์เวลา และลงไฟล์เสริมเกม DirectX/VC++/.NET&#x0a;• เช็กสเปก &amp; เทสต์เครื่อง: ออกรายงานสุขภาพ SSD/จอฟ้า, เทสต์เร็ว CPU/RAM/SSD และลงโปรแกรมเทสต์หนัก (OCCT / HWiNFO64 / FurMark 2)
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#FFFFFF" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="2. วิธีใช้ &quot;ล้างเครื่องรีเซ็ต Windows ระยะไกล&quot; (อยู่ในแท็บ แอดมิน &amp; แก้เคสด่วน)" FontWeight="Bold" Foreground="#B91C1C" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#1E293B">
+                            1) ย้ำให้ลูกค้าสำรองไฟล์งาน/รูปสำคัญออกก่อน (เพราะข้อมูลในเครื่องจะถูกลบทั้งหมด)&#x0a;2) ติ๊กเลือกให้ตั้งค่าหลังลง Windows หรือลง UltraViewer/RustDesk อัตโนมัติหลังเข้าหน้าจอใหม่ (ต้องต่อสาย LAN)&#x0a;3) กดปุ่ม &quot;ล้างเครื่องรีเซ็ต Windows (ข้ามหน้าตั้งค่า)&quot; -&gt; กรอก PIN (ค่าเริ่มต้น 1234) -&gt; กดยืนยัน&#x0a;4) โปรแกรมจะเช็ก WinRE และ BitLocker ให้อัตโนมัติ (ถ้าเครื่องทำไม่ได้จะหยุดแจ้งเตือนทันที) แล้วเปิดหน้า Reset this PC ให้ลูกค้ากด 3 ขั้น:&#x0a;    -&gt; Remove everything (ลบทั้งหมด) -&gt; Local reinstall -&gt; Reset&#x0a;5) เสร็จแล้วเครื่องจะข้ามหน้าเลือกประเทศและข้ามใส่เมล เข้าผู้ใช้ชื่อ User (ไม่มีรหัส) ให้เองทันที&#x0a;* ถ้ากดเตรียมไว้แล้วเปลี่ยนใจไม่รีเซ็ต ให้กดปุ่ม &quot;ยกเลิกการเตรียมล้างเครื่อง (ถ้าเปลี่ยนใจ)&quot; เพื่อลบไฟล์ที่ฝากไว้
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="3. ปุ่ม &quot;ยกเลิกการตั้งค่าที่ปรับไป&quot; ด้านซ้ายล่างทำอะไรบ้าง?" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#1E293B">
+                            ปุ่มนี้ไม่ใช่การล้างเครื่อง ไม่ลบไฟล์งาน ไม่ลบโปรแกรม และไม่ลบภาษาไทย!&#x0a;แต่จะคืนค่าการตั้งค่า 6 อย่างกลับเป็นค่าเดิมของ Windows เท่านั้น:&#x0a;• แผนพลังงานกลับเป็น Balanced + เปิดพักไฟ USB/PCIe&#x0a;• เปิด Fast Startup และคืนค่า MPO&#x0a;• คืนค่าความเร็วเมาส์และ Sticky Keys&#x0a;• เปิด Widget, Bing Search และ OneDrive เปิดเองตอนเปิดเครื่อง&#x0a;• คืนค่าการเด้งถาม Yes/No ของ UAC&#x0a;• ซ่อนไอคอน This PC/Control Panel และซ่อนนามสกุลไฟล์&#x0a;* หากเผลอกดไป แค่ไปแท็บแรกแล้วกด &quot;เริ่มตั้งค่าตามที่เลือก&quot; ทุกอย่างก็กลับมาเหมือนเดิมใน 5 วินาทีครับ
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="4. รหัส PIN และทริกสำคัญสำหรับทีมแอดมิน" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#1E293B">
+                            • รหัส PIN ปัจจุบัน: 1234 (ใช้เฉพาะ 3 ปุ่มเสี่ยง: ยกเลิกการตั้งค่าที่ปรับไป, ล้างไดรเวอร์ DDU, ล้างเครื่องรีเซ็ต Windows)&#x0a;• อยากเปลี่ยนรหัส PIN หรือเพิ่มโปรแกรม/ลิงก์: แก้ไฟล์ app/config.json บน GitHub แล้ว Push ได้เลย&#x0a;• เวลาส่งให้ทีมหรือลูกค้า: ส่งแค่ไฟล์ iHC_WinTools.cmd ไฟล์เดียว (บีบใส่ .zip ก่อนส่งทางแชท)
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="18,10">
+            <Button x:Name="BtnCloseManual" Content="ปิดหน้าต่าง" IsDefault="True" IsCancel="True" HorizontalAlignment="Right" Padding="18,6" Background="#0067C0" Foreground="#FFFFFF" BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"/>
+        </Border>
+    </Grid>
+</Window>
+'@
+    $dlg = [Windows.Markup.XamlReader]::Parse($manualXaml)
+    $dlg.Owner = $Window
+    $dlg.FindName('TxtManualHeader').Text = "คู่มือการใช้งาน $($Config.appName) v$($Config.version)"
+    $null = $dlg.ShowDialog()
+}
+
+$BtnManual.Add_Click({ Show-ManualDialog })
+
 function Add-AlertPill {
     param(
         [string]$Text,
@@ -805,7 +886,7 @@ function Update-StartupSummary {
     try {
         $os = Get-CimInstance Win32_OperatingSystem
         $lic = Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND PartialProductKey IS NOT NULL" -ErrorAction SilentlyContinue | Select-Object -First 1
-        $licText = if ($lic -and $lic.LicenseStatus -eq 1) { 'Activated' } else { 'Not Activated' }
+        $licText = if ($lic -and $lic.LicenseStatus -eq 1) { 'Activated' } else { 'ยังไม่ Activate' }
         $diskC = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" -ErrorAction SilentlyContinue
         $freeGB = if ($diskC) { [math]::Round($diskC.FreeSpace / 1GB, 1) } else { 0 }
 
@@ -931,15 +1012,15 @@ function Install-WingetPackageBatch {
 function Invoke-SafeRestorePoint {
     param([switch]$ForcePrompt)
     if ($script:RestorePointCreated -and -not $ForcePrompt) { return }
-    Write-AppLog "กำลังสร้างจุดคืนค่าระบบ (System Restore Point)..."
+    Write-AppLog "กำลังสร้างจุดสำรองระบบ (System Restore Point)..."
     try {
         Enable-ComputerRestore -Drive "$($env:SystemDrive)\" -ErrorAction SilentlyContinue
         Checkpoint-Computer -Description 'iHC WinTools Auto-Backup' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
         $script:RestorePointCreated = $true
-        Write-AppLog "สร้างจุดคืนค่าระบบสำเร็จ (iHC WinTools Auto-Backup)"
+        Write-AppLog "สร้างจุดสำรองระบบสำเร็จ (iHC WinTools Auto-Backup)"
     } catch {
         $script:RestorePointCreated = $true
-        Write-AppLog "ข้ามการสร้างจุดคืนค่าระบบ (อาจเพิ่งสร้างไปภายใน 24 ชม. หรือ System Restore ถูกปิดไว้: $($_.Exception.Message))"
+        Write-AppLog "ข้ามการสร้างจุดสำรองระบบ (อาจเพิ่งสร้างไปภายใน 24 ชม. หรือ System Restore ถูกปิดไว้: $($_.Exception.Message))"
     }
 }
 
@@ -1298,7 +1379,7 @@ function Invoke-CopySpecSummary {
             "$($_.FriendlyName) ($([math]::Round($_.Size/1GB,0))GB | $($_.HealthStatus)$tStr)"
         })
         $lic = Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND PartialProductKey IS NOT NULL" -ErrorAction SilentlyContinue | Select-Object -First 1
-        $licStatus = if ($lic -and $lic.LicenseStatus -eq 1) { 'Activated' } else { 'Not Activated / Check' }
+        $licStatus = if ($lic -and $lic.LicenseStatus -eq 1) { 'Activated' } else { 'ยังไม่ Activate' }
 
         $summary = @(
             "=== สรุปสเปกเครื่อง ($($env:COMPUTERNAME)) ==="
@@ -1397,17 +1478,17 @@ function Invoke-GpuQuickReset {
         }
     }
     Write-AppLog "ล้าง Shader Cache ($mb MB) และรีเซ็ตการ์ดจอเรียบร้อย"
-    [System.Windows.MessageBox]::Show("ล้าง Shader Cache ($mb MB) และรีสตาร์ทไดรเวอร์การ์ดจอเรียบร้อยครับ", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("ล้างแคชการ์ดจอ ($mb MB) และรีสตาร์ทไดรเวอร์การ์ดจอเรียบร้อยครับ", $Config.appName, 'OK', 'Information') | Out-Null
 }
 
 function Invoke-RefreshExplorer {
-    Write-AppLog "กำลังรีสตาร์ท Explorer..."
+    Write-AppLog "กำลังรีสตาร์ทหน้าจอ Explorer..."
     Get-Process explorer -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Process explorer.exe
 }
 
 function Invoke-SyncBangkokTime {
-    Write-AppLog "กำลังตั้งโซนเวลาไทย (UTC+7) และซิงก์เวลาจากเซิร์ฟเวอร์..."
+    Write-AppLog "กำลังตั้งโซนเวลาไทย (UTC+7) และซิงก์เวลาให้ตรง..."
     & tzutil /s "SE Asia Standard Time" | Out-Null
     & net start w32time 2>$null | Out-Null
     & w32tm /resync /force 2>&1 | Out-Null
@@ -1415,7 +1496,7 @@ function Invoke-SyncBangkokTime {
 }
 
 function Apply-LanguageAndRegion {
-    Write-AppLog "ตั้งค่าภาษา EN-US / TH-TH, ปุ่มตัวหนอน (~), เวลาไทย UTC+7 และ Region พ.ศ...."
+    Write-AppLog "ตั้งค่าภาษาไทย/EN, ปุ่มตัวหนอน (~), เวลาไทย และภาษาไทยโปรแกรมเก่า..."
     $l = Get-WinUserLanguageList
     if (-not ($l | Where-Object LanguageTag -eq 'en-US')) { $l.Add('en-US') }
     if (-not ($l | Where-Object LanguageTag -eq 'th-TH')) { $l.Add('th-TH') }
@@ -1434,7 +1515,7 @@ function Apply-LanguageAndRegion {
 }
 
 function Apply-DesktopAndExplorer {
-    Write-AppLog "ตั้งค่าโชว์ไอคอน 4 ตัว, โชว์นามสกุลไฟล์ และเปิด Explorer หน้า This PC..."
+    Write-AppLog "ตั้งค่าโชว์ไอคอนหน้าจอ 4 ตัว, โชว์นามสกุลไฟล์ และเปิด This PC..."
     $deskKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel'
     if (-not (Test-Path $deskKey)) { New-Item -Path $deskKey -Force | Out-Null }
     Set-ItemProperty -Path $deskKey -Name '{20D04FE0-3AEA-1069-A2D8-08002B30309D}' -Value 0 -Type DWord
@@ -1450,7 +1531,7 @@ function Apply-DesktopAndExplorer {
 
 function Apply-FreezeAndPowerTweaks {
     param([bool]$FullCleanUi = $true)
-    Write-AppLog "ตั้งค่าพลังงาน, ปิด USB/PCIe Sleep, ปิด Fast Startup, ปิด MPO และรีเซ็ต BCD..."
+    Write-AppLog "ตั้งค่าพลังงาน, ปิดพักไฟ USB/PCIe, ปิด Fast Startup, ปิด MPO และรีเซ็ตตัวจับเวลา..."
     & powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>$null | Out-Null
     & powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 2>$null | Out-Null
     & powercfg /setdcvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 2>$null | Out-Null
@@ -1467,7 +1548,7 @@ function Apply-FreezeAndPowerTweaks {
     & bcdedit /deletevalue disabledynamictick 2>$null | Out-Null
 
     if ($FullCleanUi) {
-        Write-AppLog "ปิด Mouse Acceleration, Sticky Keys, โฆษณา Start/Bing, Widget และ Startup OneDrive..."
+        Write-AppLog "ปิดเร่งความเร็วเมาส์, Sticky Keys, โฆษณา Start/Bing, Widget และ OneDrive เปิดเอง..."
         Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseSpeed' -Value '0' -Type String
         Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseThreshold1' -Value '0' -Type String
         Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseThreshold2' -Value '0' -Type String
@@ -1501,7 +1582,7 @@ function Apply-FreezeAndPowerTweaks {
 }
 
 function Apply-UacNeverNotify {
-    Write-AppLog "ตั้งค่า UAC เป็น Never notify (คง EnableLUA=1)..."
+    Write-AppLog "ตั้งค่าปิดแจ้งเตือนถาม Yes/No ของ UAC..."
     $uacKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
     Set-ItemProperty -Path $uacKey -Name 'ConsentPromptBehaviorAdmin' -Value 0 -Type DWord
     Set-ItemProperty -Path $uacKey -Name 'PromptOnSecureDesktop' -Value 0 -Type DWord
@@ -1510,7 +1591,7 @@ function Apply-UacNeverNotify {
 
 function Export-FreezeDiagLog {
     $log = Join-Path $env:USERPROFILE 'Desktop\PC_Freeze_Diag.txt'
-    Write-AppLog "กำลังรวบรวมข้อมูลวินิจฉัยไปที่ $log ..."
+    Write-AppLog "กำลังรวบรวมข้อมูลอาการค้างไปที่ $log ..."
     $sb = New-Object System.Text.StringBuilder
     $null = $sb.AppendLine("=== PC FREEZE & AUDIO DIAGNOSTIC LOG ===")
     $null = $sb.AppendLine("Generated: $(Get-Date)")
@@ -1532,7 +1613,7 @@ function Export-FreezeDiagLog {
 
 # Panel 1 (Post-Install Setup) Actions
 $Window.FindName('BtnApplySetup').Add_Click({
-    $ans = [System.Windows.MessageBox]::Show("ระบบจะสร้างจุดคืนค่าระบบ (Restore Point) อัตโนมัติก่อน แล้วเริ่มตั้งค่าหัวข้อที่เลือก`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Question')
+    $ans = [System.Windows.MessageBox]::Show("ระบบจะสร้างจุดสำรอง (Restore Point) ให้ก่อน แล้วเริ่มตั้งค่าหัวข้อที่เลือก`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Question')
     if ($ans -ne 'Yes') { return }
 
     try {
@@ -1545,7 +1626,7 @@ $Window.FindName('BtnApplySetup').Add_Click({
         if ($needExplorer) { Invoke-RefreshExplorer }
         Update-StartupSummary
         Write-AppLog "ตั้งค่าตามที่เลือกเสร็จสมบูรณ์! กรุณารีสตาร์ทเครื่อง 1 ครั้ง"
-        [System.Windows.MessageBox]::Show("ตั้งค่าเรียบร้อยแล้ว! กรุณารีสตาร์ทเครื่อง 1 ครั้งเพื่อให้ภาษา, ปุ่ม ~, UAC และค่าทั้งหมดมีผล", $Config.appName, 'OK', 'Information') | Out-Null
+        [System.Windows.MessageBox]::Show("ตั้งค่าเรียบร้อยแล้ว! กรุณารีสตาร์ทเครื่อง 1 ครั้งเพื่อให้ปุ่ม ~ และภาษาไทยทำงานครบ", $Config.appName, 'OK', 'Information') | Out-Null
     } catch {
         Write-AppLog "เกิดข้อผิดพลาด: $($_.Exception.Message)"
         [System.Windows.MessageBox]::Show($_.Exception.Message, $Config.appName, 'OK', 'Error') | Out-Null
@@ -1561,14 +1642,14 @@ $Window.FindName('BtnCopySpec').Add_Click({ Invoke-CopySpecSummary })
 $Window.FindName('BtnCheckValorant').Add_Click({ Invoke-CheckValorantReady })
 $Window.FindName('BtnCreateRestore').Add_Click({
     Invoke-SafeRestorePoint -ForcePrompt
-    [System.Windows.MessageBox]::Show("ดำเนินการสร้างจุดคืนค่าระบบเสร็จสิ้น (ตรวจสอบผลในช่อง Log ด้านล่าง)", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("ดำเนินการสร้างจุดสำรองระบบเสร็จสิ้น (ดูผลในช่อง Log ด้านล่าง)", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnNetReset').Add_Click({
-    $ans = [System.Windows.MessageBox]::Show("ระบบจะล้าง DNS, รีเซ็ต Winsock/TCP-IP และล้างค่า Proxy ทั้งหมด (อาจทำให้รีโมทหลุดชั่วคราว และต้องรีสตาร์ทเครื่อง 1 ครั้ง)`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Warning')
+    $ans = [System.Windows.MessageBox]::Show("ระบบจะล้าง DNS, รีเซ็ตการเชื่อมต่อเน็ต และปิด Proxy ทั้งหมด (อาจทำให้รีโมทหลุดชั่วคราว และต้องรีสตาร์ทเครื่อง 1 ครั้ง)`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Warning')
     if ($ans -ne 'Yes') { return }
     Invoke-SafeRestorePoint
-    Write-AppLog "กำลังล้าง DNS, รีเซ็ต Winsock / TCP-IP และล้างค่า Proxy (WinINET + WinHTTP)..."
+    Write-AppLog "กำลังล้าง DNS, รีเซ็ตเน็ต และปิด Proxy (WinINET + WinHTTP)..."
     & ipconfig /flushdns 2>&1 | Out-Null
     & netsh winsock reset 2>&1 | Out-Null
     & netsh int ip reset 2>&1 | Out-Null
@@ -1578,7 +1659,7 @@ $Window.FindName('BtnNetReset').Add_Click({
     Remove-ItemProperty -Path $inet -Name 'ProxyServer' -ErrorAction SilentlyContinue
     Remove-ItemProperty -Path $inet -Name 'AutoConfigURL' -ErrorAction SilentlyContinue
     Write-AppLog "รีเซ็ตเน็ตและ Proxy เรียบร้อย กรุณารีสตาร์ทเครื่อง 1 ครั้ง"
-    [System.Windows.MessageBox]::Show("ล้าง DNS, รีเซ็ต Winsock/IP และล้างค่า Proxy เรียบร้อย! กรุณารีสตาร์ทเครื่อง 1 ครั้ง", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("แก้เน็ตและล้าง Proxy เรียบร้อย! กรุณารีสตาร์ทเครื่อง 1 ครั้ง", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnPingTest').Add_Click({
@@ -1606,7 +1687,7 @@ $Window.FindName('BtnCleanTemp').Add_Click({
     )
     Update-StartupSummary
     Write-AppLog "ล้างไฟล์ขยะเรียบร้อย คืนพื้นที่ได้ประมาณ $mb MB"
-    [System.Windows.MessageBox]::Show("ล้างไฟล์ขยะชั่วคราวและ Shader Cache เรียบร้อย (คืนพื้นที่ประมาณ $mb MB)", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("ล้างไฟล์ขยะเรียบร้อย (ได้พื้นที่คืนประมาณ $mb MB ไม่ลบไฟล์งาน)", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnInstUltraViewer').Add_Click({
@@ -1631,19 +1712,19 @@ $Window.FindName('BtnOpenTaskMgr').Add_Click({ Write-AppLog "เปิด Task M
 
 # Reset Windows Prep Actions
 $Window.FindName('BtnPrepReset').Add_Click({
-    if (-not (Show-AdminPinDialog -ActionTitle 'เตรียมรีเซ็ต Windows และล้างข้อมูลทั้งหมด')) { return }
+    if (-not (Show-AdminPinDialog -ActionTitle 'ล้างเครื่องรีเซ็ต Windows (ลบข้อมูลทั้งหมด)')) { return }
 
     $warnAns = [System.Windows.MessageBox]::Show(
-        "[คำเตือนสำคัญ] การรีเซ็ตแบบล้างเครื่อง (Remove everything) จะลบไฟล์ รูปภาพ และโปรแกรมทั้งหมดบนเครื่องนี้อย่างถาวร!`n`n" +
-        "หลังรีเซ็ตจะข้ามหน้าตั้งค่าประเทศ/อีเมล และสร้างบัญชีชื่อ 'User' (ไม่มีรหัสผ่าน)`n`n" +
-        "ยืนยันว่าลูกค้าสำรองข้อมูลสำคัญแล้ว และต้องการเตรียมไฟล์รีเซ็ตใช่หรือไม่?",
+        "[คำเตือนสำคัญ] การล้างเครื่องรีเซ็ต Windows จะลบไฟล์ รูปภาพ และโปรแกรมทั้งหมดในเครื่องอย่างถาวร!`n`n" +
+        "หลังรีเซ็ตจะข้ามหน้าเลือกประเทศ/ใส่เมล และเข้าชื่อผู้ใช้ 'User' (ไม่มีรหัสผ่าน)`n`n" +
+        "ยืนยันว่าลูกค้าสำรองข้อมูลสำคัญแล้ว และต้องการทำต่อใช่หรือไม่?",
         $Config.appName, 'YesNo', 'Warning')
     if ($warnAns -ne 'Yes') { return }
 
     # Pre-check 1: WinRE Status
     $reInfo = (& reagentc /info 2>&1) | Out-String
     if ($reInfo -notmatch 'Enabled') {
-        Write-AppLog "[STOP] เครื่องนี้ปิด WinRE หรือไม่มี Recovery Partition"
+        Write-AppLog "[STOP] เครื่องนี้ปิด WinRE หรือไม่มีพาร์ติชันกู้คืน"
         [System.Windows.MessageBox]::Show(
             "เครื่องนี้ไม่สามารถใช้รีเซ็ตอัตโนมัติได้ เนื่องจากระบบกู้คืน Windows (WinRE) ถูกปิดอยู่หรือไม่มีพาร์ติชันกู้คืน`n`nต้องใช้วิธีลง Windows ผ่านแฟลชไดรฟ์แทนครับ",
             $Config.appName, 'OK', 'Error') | Out-Null
@@ -1659,7 +1740,7 @@ $Window.FindName('BtnPrepReset').Add_Click({
     }
     if ($blOn) {
         $blAns = [System.Windows.MessageBox]::Show(
-            "[แจ้งเตือน BitLocker] ไดรฟ์ C: เปิดเข้ารหัส BitLocker อยู่!`n`nหากไม่มีรหัส BitLocker Recovery Key 48 หลัก เครื่องอาจติดล็อกหลังรีเซ็ตได้`n`nคุณมี BitLocker Recovery Key แล้วและต้องการทำต่อหรือไม่?",
+            "[แจ้งเตือน BitLocker] ไดรฟ์ C: เปิดล็อกรหัส BitLocker อยู่!`n`nหากไม่มีรหัส BitLocker Recovery Key 48 หลัก เครื่องอาจติดล็อกหลังรีเซ็ตได้`n`nคุณมีรหัส BitLocker Recovery Key แล้วและต้องการทำต่อหรือไม่?",
             $Config.appName, 'YesNo', 'Warning')
         if ($blAns -ne 'Yes') {
             Write-AppLog "ยกเลิกการเตรียม Reset เนื่องจากพบ BitLocker เปิดอยู่"
@@ -1674,7 +1755,7 @@ $Window.FindName('BtnPrepReset').Add_Click({
     $unattendPath = Join-Path $pantherDir 'Unattend.xml'
     if ((Test-Path -LiteralPath $unattendPath) -and -not (Test-Path -LiteralPath $markerPath)) {
         $oemAns = [System.Windows.MessageBox]::Show(
-            "ตรวจพบไฟล์ AutoApply Unattend.xml เดิมของโรงงาน/OEM ในเครื่อง`n`nต้องการสำรองไฟล์เดิมเป็น .oem.bak แล้ววางไฟล์ของเราแทนหรือไม่?",
+            "ตรวจพบไฟล์ตั้งค่าอัตโนมัติเดิมของโรงงาน/OEM ในเครื่อง`n`nต้องการสำรองไฟล์เดิมเป็น .oem.bak แล้ววางไฟล์ของเราแทนหรือไม่?",
             $Config.appName, 'YesNo', 'Question')
         if ($oemAns -ne 'Yes') { return }
         Copy-Item -LiteralPath $unattendPath -Destination "$unattendPath.oem.bak" -Force
@@ -1705,7 +1786,6 @@ $Window.FindName('BtnPrepReset').Add_Click({
             [System.IO.File]::WriteAllText($postPath, $postContent, $utf8Bom)
         }
 
-        # Copy launcher to new Public Desktop
         $localCmd = Join-Path (Split-Path $BaseDir -Parent) 'iHC_WinTools.cmd'
         $destCmd = Join-Path $pubDeskDir 'iHC_WinTools.cmd'
         if (Test-Path -LiteralPath $localCmd) {
@@ -1730,13 +1810,13 @@ $Window.FindName('BtnPrepReset').Add_Click({
         }
 
         [System.IO.File]::WriteAllText($markerPath, "Prepared: $(Get-Date)", $utf8NoBom)
-        Write-AppLog "เตรียมไฟล์ AutoApply สำหรับรีเซ็ตข้าม OOBE เรียบร้อย ($autoRoot)"
+        Write-AppLog "เตรียมไฟล์ AutoApply สำหรับรีเซ็ตข้ามหน้าตั้งค่าเรียบร้อย ($autoRoot)"
 
         [System.Windows.MessageBox]::Show(
-            "เตรียมไฟล์รีเซ็ตเรียบร้อยแล้ว! กำลังเปิดหน้า Reset this PC`n`n" +
+            "เตรียมไฟล์เสร็จแล้ว! กำลังเปิดหน้าต่าง Reset this PC`n`n" +
             "ให้ลูกค้ากดตาม 3 ขั้นตอนนี้:`n" +
-            "1. เลือก Remove everything (ลบทั้งหมด)`n" +
-            "2. เลือก Local reinstall (แนะนำ เร็วกว่า) หรือ Cloud download`n" +
+            "1. กด Remove everything (ลบทั้งหมด)`n" +
+            "2. กด Local reinstall (เร็วกว่า) หรือ Cloud download`n" +
             "3. กด Next -> Reset แล้วรอเครื่องทำให้เองจนเข้าหน้า Desktop",
             $Config.appName, 'OK', 'Information') | Out-Null
 
@@ -1756,8 +1836,8 @@ $Window.FindName('BtnClearResetPrep').Add_Click({
     $progDataDir = Join-Path $autoRoot 'ProgramData\iHC_WinTools'
 
     if (-not (Test-Path -LiteralPath $markerPath)) {
-        Write-AppLog "ไม่พบไฟล์เตรียม Reset ของ iHC WinTools ค้างอยู่ในระบบ"
-        [System.Windows.MessageBox]::Show("ไม่พบไฟล์เตรียม Reset ของ iHC WinTools ค้างอยู่ในเครื่องครับ", $Config.appName, 'OK', 'Information') | Out-Null
+        Write-AppLog "ไม่พบไฟล์เตรียมล้างเครื่องค้างอยู่ในระบบ"
+        [System.Windows.MessageBox]::Show("ไม่พบไฟล์เตรียมล้างเครื่องค้างอยู่ในเครื่องครับ", $Config.appName, 'OK', 'Information') | Out-Null
         return
     }
 
@@ -1782,8 +1862,8 @@ $Window.FindName('BtnClearResetPrep').Add_Click({
         }
     }
 
-    Write-AppLog "ล้างไฟล์เตรียม Reset (AutoApply) เรียบร้อยแล้ว"
-    [System.Windows.MessageBox]::Show("ล้างไฟล์เตรียม Reset ออกจาก C:\Recovery\AutoApply เรียบร้อยแล้วครับ", $Config.appName, 'OK', 'Information') | Out-Null
+    Write-AppLog "ล้างไฟล์เตรียมรีเซ็ต (AutoApply) เรียบร้อยแล้ว"
+    [System.Windows.MessageBox]::Show("ยกเลิกและลบไฟล์เตรียมล้างเครื่องเรียบร้อยแล้วครับ", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 # Panel 3 (Driver & RGB) Actions
@@ -1804,16 +1884,16 @@ $Window.FindName('BtnScanHW').Add_Click({
         Write-AppLog "Device Manager: อุปกรณ์ครบทุกตัว ไม่มีเครื่องหมายตกใจ"
     }
     if ($wuLock -and $wuLock.ExcludeWUDriversInQualityUpdate -eq 1) {
-        Write-AppLog "สถานะล็อก WU: LOCKED (กัน Windows Update ทับไดรเวอร์)"
+        Write-AppLog "สถานะกัน Windows ทับไดรเวอร์: เปิดล็อกอยู่"
     } else {
-        Write-AppLog "สถานะล็อก WU: UNLOCKED (ค่าเริ่มต้น)"
+        Write-AppLog "สถานะกัน Windows ทับไดรเวอร์: ไม่ได้ล็อก (ค่าเริ่มต้น)"
     }
 })
 
 $Window.FindName('BtnWuDrivers').Add_Click({
     $wuLock = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -Name 'ExcludeWUDriversInQualityUpdate' -ErrorAction SilentlyContinue
     if ($wuLock -and $wuLock.ExcludeWUDriversInQualityUpdate -eq 1) {
-        [System.Windows.MessageBox]::Show("ตอนนี้เปิด 'ล็อกกัน WU ทับไดรเวอร์' อยู่ กรุณากด 'ปลดล็อก WU' ก่อนค่อยดึงไดรเวอร์", $Config.appName, 'OK', 'Warning') | Out-Null
+        [System.Windows.MessageBox]::Show("ตอนนี้เปิด 'กัน Windows แอบทับไดรเวอร์' อยู่ กรุณากดปุ่ม 'เปิดให้ Windows อัปเดตไดรเวอร์ตามเดิม' ก่อนครับ", $Config.appName, 'OK', 'Warning') | Out-Null
         Write-AppLog "ติดล็อก WU อยู่ กรุณาปลดล็อกก่อน"
         return
     }
@@ -1870,13 +1950,13 @@ $Window.FindName('BtnAutoVendor').Add_Click({
 })
 
 $Window.FindName('BtnLockWu').Add_Click({
-    $ans = [System.Windows.MessageBox]::Show("เมื่อเปิดล็อกนี้ Windows Update จะหยุดอัปเดตไดรเวอร์อัตโนมัติ (ยังรับแพตช์ความปลอดภัยปกติ) จนกว่าจะกดปลดล็อก`n`nต้องการเปิดล็อกหรือไม่?", $Config.appName, 'YesNo', 'Question')
+    $ans = [System.Windows.MessageBox]::Show("เมื่อเปิดล็อกนี้ Windows Update จะหยุดอัปเดตไดรเวอร์อัตโนมัติ (ยังรับอัปเดตความปลอดภัยปกติ)`n`nต้องการเปิดล็อกหรือไม่?", $Config.appName, 'YesNo', 'Question')
     if ($ans -ne 'Yes') { return }
     Invoke-SafeRestorePoint
     $wuKey = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
     if (-not (Test-Path $wuKey)) { New-Item -Path $wuKey -Force | Out-Null }
     Set-ItemProperty -Path $wuKey -Name 'ExcludeWUDriversInQualityUpdate' -Value 1 -Type DWord
-    Write-AppLog "ล็อกกัน Windows Update ทับไดรเวอร์เรียบร้อย (แพตช์ความปลอดภัยยังอัปเดตปกติ)"
+    Write-AppLog "เปิดกัน Windows แอบทับไดรเวอร์เรียบร้อย"
 })
 
 $Window.FindName('BtnUnlockWu').Add_Click({
@@ -1887,7 +1967,7 @@ $Window.FindName('BtnUnlockWu').Add_Click({
 $Window.FindName('BtnBackupDrv').Add_Click({
     $bkDir = Join-Path $env:USERPROFILE 'Desktop\Driver_Backup'
     if (-not (Test-Path $bkDir)) { New-Item -ItemType Directory -Path $bkDir | Out-Null }
-    Write-AppLog "กำลังแบ็กอัปไดรเวอร์ทั้งหมดไปที่ $bkDir ..."
+    Write-AppLog "กำลังสำรองไดรเวอร์ทั้งหมดไปที่ $bkDir ..."
     Start-ConsoleTask -Title 'Backup Installed Drivers' -ScriptBody "pnputil /export-driver * '$bkDir'"
 })
 
@@ -1898,7 +1978,7 @@ $Window.FindName('BtnInstSdio').Add_Click({
 $Window.FindName('BtnGpuQuickReset').Add_Click({ Invoke-GpuQuickReset })
 
 $Window.FindName('BtnGpuDeepClean').Add_Click({
-    if (-not (Show-AdminPinDialog -ActionTitle 'ล้างไดรเวอร์การ์ดจอแบบ DDU (Safe Mode)')) { return }
+    if (-not (Show-AdminPinDialog -ActionTitle 'ล้างไดรเวอร์การ์ดจอเก่าแบบ DDU (Safe Mode)')) { return }
 
     $dduExe = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'), $env:ProgramFiles, ${env:ProgramFiles(x86)} -Filter 'Display Driver Uninstaller.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $dduExe) {
@@ -1909,7 +1989,7 @@ $Window.FindName('BtnGpuDeepClean').Add_Click({
         return
     }
 
-    $choice = [System.Windows.MessageBox]::Show("พบ DDU แล้ว!`n- กด [Yes] = ตั้งบูตเข้า Safe Mode แล้วรีสตาร์ทเครื่องทันที (แนะนำสุด ล้างเกลี้ยง)`n  * หลังล้างเสร็จหากบูตวนเข้า Safe Mode ให้กดปุ่ม 'ออกจาก Safe Mode กลับ Windows ปกติ'`n- กด [No] = เปิด DDU ทันทีโดยไม่รีบูต`n- กด [Cancel] = ยกเลิก", $Config.appName, 'YesNoCancel', 'Warning')
+    $choice = [System.Windows.MessageBox]::Show("พบ DDU แล้ว!`n- กด [Yes] = ตั้งบูตเข้า Safe Mode แล้วรีสตาร์ทเครื่องทันที (ล้างเกลี้ยงสุด)`n  * หลังล้างเสร็จหากบูตวนเข้า Safe Mode ให้กดปุ่ม 'ออกจาก Safe Mode กลับเข้า Windows ปกติ'`n- กด [No] = เปิด DDU ทันทีโดยไม่รีบูต`n- กด [Cancel] = ยกเลิก", $Config.appName, 'YesNoCancel', 'Warning')
     if ($choice -eq 'Yes') {
         Invoke-SafeRestorePoint
         & bcdedit /set '{current}' safeboot minimal
@@ -1928,7 +2008,7 @@ $Window.FindName('BtnGpuDeepClean').Add_Click({
 $Window.FindName('BtnExitSafeMode').Add_Click({
     & bcdedit /deletevalue '{current}' safeboot 2>&1 | Out-Null
     Write-AppLog "ลบค่าบูต Safe Mode ออกแล้ว (เครื่องจะกลับสู่ Windows ปกติในรอบถัดไป)"
-    [System.Windows.MessageBox]::Show("ยกเลิก Safe Mode เรียบร้อยแล้ว! รีสตาร์ทเครื่องเพื่อกลับสู่ Windows ปกติได้เลย", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("ยกเลิก Safe Mode เรียบร้อยแล้ว! รีสตาร์ทเครื่องเพื่อกลับเข้า Windows ปกติได้เลย", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnOpenRgb').Add_Click({
@@ -1957,7 +2037,7 @@ $Window.FindName('BtnMbSoftware').Add_Click({
 
 # Panel 4 (Freeze, Audio & Gaming Fixes) Actions
 $Window.FindName('BtnFreezeFull').Add_Click({
-    $ans = [System.Windows.MessageBox]::Show("ระบบจะสร้างจุดคืนค่าระบบ (Restore Point) แก้ตั้งค่าพลังงาน/MPO และรัน DISM + SFC (ใช้เวลาประมาณ 5-15 นาที)`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Question')
+    $ans = [System.Windows.MessageBox]::Show("ระบบจะสร้างจุดสำรอง (Restore Point) แก้ตั้งค่าพลังงาน/MPO และซ่อมไฟล์ Windows (ใช้เวลา 5-15 นาที)`n`nต้องการดำเนินการต่อหรือไม่?", $Config.appName, 'YesNo', 'Question')
     if ($ans -ne 'Yes') { return }
     Invoke-SafeRestorePoint
     Apply-FreezeAndPowerTweaks -FullCleanUi $false
@@ -1979,21 +2059,21 @@ $Window.FindName('BtnFreezeQuick').Add_Click({
     Stop-Service AudioEndpointBuilder -Force -ErrorAction SilentlyContinue
     Start-Service AudioEndpointBuilder -ErrorAction SilentlyContinue
     Start-Service Audiosrv -ErrorAction SilentlyContinue
-    Write-AppLog "แก้ไขตั้งค่า + รีสตาร์ทระบบเสียงเรียบร้อย (แนะนำรีสตาร์ทเครื่อง 1 ครั้ง)"
+    Write-AppLog "แก้ค้าง + รีสตาร์ทระบบเสียงเรียบร้อย (แนะนำรีสตาร์ทเครื่อง 1 ครั้ง)"
 })
 
 $Window.FindName('BtnAudioReset').Add_Click({
-    Write-AppLog "กำลังรีเซ็ตบริการเสียง (Audiosrv / AudioEndpointBuilder)..."
+    Write-AppLog "กำลังรีเซ็ตระบบเสียงและไมโครโฟน..."
     Stop-Service Audiosrv -Force -ErrorAction SilentlyContinue
     Stop-Service AudioEndpointBuilder -Force -ErrorAction SilentlyContinue
     Start-Service AudioEndpointBuilder -ErrorAction SilentlyContinue
     Start-Service Audiosrv -ErrorAction SilentlyContinue
     Start-Process control.exe -ArgumentList 'mmsys.cpl'
-    Write-AppLog "รีเซ็ตระบบเสียงและเปิดหน้า Sound Classic เรียบร้อย"
+    Write-AppLog "รีเซ็ตระบบเสียงและเปิดหน้าตั้งค่าเสียงเรียบร้อย"
 })
 
 $Window.FindName('BtnFixStore').Add_Click({
-    Write-AppLog "กำลังล้าง Cache Microsoft Store (wsreset) และซ่อมการลงทะเบียน Store..."
+    Write-AppLog "กำลังล้างแคช Microsoft Store และซ่อมแอป..."
     Start-Process 'wsreset.exe'
     $storePkg = Get-AppxPackage -AllUsers -Name 'Microsoft.WindowsStore' -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($storePkg) {
@@ -2003,12 +2083,12 @@ $Window.FindName('BtnFixStore').Add_Click({
             # Ignore if store is already active
         }
     }
-    Write-AppLog "สั่งล้าง Cache และซ่อม Microsoft Store เรียบร้อย"
+    Write-AppLog "สั่งล้างแคชและซ่อม Microsoft Store เรียบร้อย"
 })
 
 $Window.FindName('BtnSyncTime').Add_Click({
     Invoke-SyncBangkokTime
-    [System.Windows.MessageBox]::Show("ซิงก์เวลาไทย (UTC+7) เรียบร้อย: $((Get-Date).ToString('dd/MM/yyyy HH:mm:ss'))", $Config.appName, 'OK', 'Information') | Out-Null
+    [System.Windows.MessageBox]::Show("ปรับเวลาเครื่องให้ตรงเวลาไทยแล้ว: $((Get-Date).ToString('dd/MM/yyyy HH:mm:ss'))", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnFreezeDiag').Add_Click({
@@ -2033,8 +2113,8 @@ $Window.FindName('BtnDisableGameDvr').Add_Click({
     $polDvr = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR'
     if (-not (Test-Path $polDvr)) { New-Item -Path $polDvr -Force | Out-Null }
     Set-ItemProperty -Path $polDvr -Name 'AllowGameDVR' -Value 0 -Type DWord
-    Write-AppLog "ปิด Xbox Game Bar / Game DVR อัดจอเบื้องหลังเรียบร้อย (ช่วยลด FPS ตก)"
-    [System.Windows.MessageBox]::Show("ปิดระบบอัดจอเบื้องหลัง (Game DVR) เรียบร้อยครับ", $Config.appName, 'OK', 'Information') | Out-Null
+    Write-AppLog "ปิดตัวอัดหน้าจอเกมเบื้องหลัง (Game DVR) เรียบร้อย"
+    [System.Windows.MessageBox]::Show("ปิดระบบอัดหน้าจอเกมเบื้องหลัง (Game DVR) เรียบร้อยครับ", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnToggleHags').Add_Click({
@@ -2044,17 +2124,17 @@ $Window.FindName('BtnToggleHags').Add_Click({
     $cur = Get-ItemProperty -Path $gfxKey -Name 'HwSchMode' -ErrorAction SilentlyContinue
     if ($cur -and $cur.HwSchMode -eq 2) {
         Set-ItemProperty -Path $gfxKey -Name 'HwSchMode' -Value 1 -Type DWord
-        $msg = "เปลี่ยน HAGS เป็น 'ปิด (Off)' แล้ว (ช่วยแก้เกมเก่ากระตุก/OBS หน่วง) — กรุณารีสตาร์ทเครื่อง"
+        $msg = "เปลี่ยนโหมดเร่งการ์ดจอ (HAGS) เป็น 'ปิด' แล้ว (แก้เกมเก่า/OBS กระตุก) — กรุณารีสตาร์ทเครื่อง"
     } else {
         Set-ItemProperty -Path $gfxKey -Name 'HwSchMode' -Value 2 -Type DWord
-        $msg = "เปลี่ยน HAGS เป็น 'เปิด (On)' แล้ว (จำเป็นสำหรับ DLSS Frame Generation) — กรุณารีสตาร์ทเครื่อง"
+        $msg = "เปลี่ยนโหมดเร่งการ์ดจอ (HAGS) เป็น 'เปิด' แล้ว (สำหรับ DLSS Frame Gen) — กรุณารีสตาร์ทเครื่อง"
     }
     Write-AppLog $msg
     [System.Windows.MessageBox]::Show($msg, $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.FindName('BtnOpenGraphics').Add_Click({
-    Write-AppLog "เปิดหน้าตั้งค่า Graphics Settings (เลือกการ์ดจอแยกสำหรับเกม)..."
+    Write-AppLog "เปิดหน้าตั้งค่าเลือกการ์ดจอแยกสำหรับเกม..."
     Start-Process 'ms-settings:display-advancedgraphics'
 })
 
@@ -2126,25 +2206,25 @@ winsat disk -drive c | Tee-Object -FilePath `$out -Append
 Write-Host "Saved to: `$out" -ForegroundColor Green
 Start-Process notepad.exe `$out
 "@
-    Write-AppLog "เปิดหน้าต่าง Quick Auto-Test (CPU / RAM / Disk)..."
+    Write-AppLog "เปิดหน้าต่างเทสต์ความเร็ว CPU / RAM / SSD..."
     Start-ConsoleTask -Title 'Quick Auto-Test (CPU / RAM / Disk)' -ScriptBody $script
 })
 
 $Window.FindName('BtnChkdsk').Add_Click({
-    Write-AppLog "เปิดหน้าต่างสแกนดิสก์ C: ออนไลน์..."
+    Write-AppLog "เปิดหน้าต่างสแกนไดรฟ์ C: ออนไลน์..."
     Start-ConsoleTask -Title 'Online Disk Scan (chkdsk C: /scan)' -ScriptBody "chkdsk C: /scan"
 })
 
 $Window.FindName('BtnMdsched').Add_Click({
-    Write-AppLog "เปิด Windows Memory Diagnostic (mdsched.exe)..."
+    Write-AppLog "เปิดเปิดตัวเช็ก RAM ของ Windows (mdsched.exe)..."
     Start-Process mdsched.exe
 })
 
 # Sidebar Revert All (PIN-Protected)
 $Window.FindName('BtnRevertAll').Add_Click({
-    if (-not (Show-AdminPinDialog -ActionTitle 'คืนค่าเริ่มต้น Windows ทั้งหมด')) { return }
+    if (-not (Show-AdminPinDialog -ActionTitle 'ยกเลิกการตั้งค่าที่ปรับไป (ไม่ลบไฟล์หรือโปรแกรม)')) { return }
 
-    Write-AppLog "กำลังคืนค่าเริ่มต้นของ Windows..."
+    Write-AppLog "กำลังยกเลิกการตั้งค่าที่ปรับไปกลับเป็นค่าเดิมของ Windows..."
     & powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e 2>$null | Out-Null
     & powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1 2>$null | Out-Null
     & powercfg /setdcvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1 2>$null | Out-Null
@@ -2190,8 +2270,8 @@ $Window.FindName('BtnRevertAll').Add_Click({
 
     Invoke-RefreshExplorer
     Update-StartupSummary
-    Write-AppLog "คืนค่าเริ่มต้นของ Windows เรียบร้อย กรุณารีสตาร์ทเครื่อง 1 ครั้ง"
-    [System.Windows.MessageBox]::Show("คืนค่าเริ่มต้นเรียบร้อยแล้ว กรุณารีสตาร์ทเครื่อง 1 ครั้ง", $Config.appName, 'OK', 'Information') | Out-Null
+    Write-AppLog "ยกเลิกการตั้งค่ากลับเป็นค่าเดิมเรียบร้อย (ไม่ลบไฟล์หรือโปรแกรมใดๆ)"
+    [System.Windows.MessageBox]::Show("ยกเลิกการตั้งค่าที่ปรับไปเรียบร้อยแล้ว (ไม่ได้ลบไฟล์หรือโปรแกรมใดๆ) กรุณารีสตาร์ทเครื่อง 1 ครั้ง", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
 $Window.Add_ContentRendered({ Update-StartupSummary })
