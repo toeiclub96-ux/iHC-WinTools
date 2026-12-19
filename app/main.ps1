@@ -436,6 +436,8 @@ function New-AppIcon {
                                           ToolTip="เพิ่มคีย์บอร์ดไทย-อังกฤษ ตั้งปุ่ม ~ สลับภาษา ตั้งเวลาไทย (UTC+7) และตั้งภาษาไทยสำหรับโปรแกรมเก่า (Non-Unicode)"/>
                                 <CheckBox x:Name="ChkDesktop" IsChecked="True" Content="โชว์ไอคอนหน้าจอ (This PC, ถังขยะ, Control Panel, โฟลเดอร์ผู้ใช้) + โชว์นามสกุลไฟล์"
                                           ToolTip="นำไอคอนสำคัญมาวางหน้าจอ เปิดโชว์นามสกุลไฟล์ (.exe / .jpg) กันกดไฟล์ปลอม และเปิด Explorer หน้า This PC"/>
+                                <CheckBox x:Name="ChkNoArrow" IsChecked="False" Content="ลบลูกศรตรงมุมไอคอนหน้าจอ (Shortcut Arrow)"
+                                          ToolTip="ซ่อนลูกศรเล็กๆ ตรงมุมซ้ายล่างของไอคอน Shortcut บนหน้าจอให้ดูสะอาดตา (ใช้ไอคอนโปร่งใส ไม่เกิดกรอบดำ และคืนค่าได้ตลอด)"/>
                                 <CheckBox x:Name="ChkPerf" IsChecked="True" Content="ปรับเครื่องลื่น ลดอาการกระตุก/เสียงช็อต + เมาส์นิ่ง + ปิดโฆษณา / Widget / OneDrive เปิดเอง"
                                           ToolTip="ตั้ง High Performance, ปิดโหมดประหยัดไฟ USB/PCIe/MPO, ปิดเร่งความเร็วเมาส์, ปิดโฆษณา Start/Widget และปิด OneDrive เปิดเองตอนเปิดเครื่อง"/>
                                 <CheckBox x:Name="ChkUAC" IsChecked="True" Content="ไม่ต้องเด้งถาม Yes/No กวนใจเวลาเปิดโปรแกรม (ปิดแจ้งเตือน UAC)"
@@ -444,6 +446,8 @@ function New-AppIcon {
                                 <StackPanel Orientation="Horizontal">
                                     <Button x:Name="BtnApplySetup" Content="เริ่มตั้งค่าตามที่เลือก" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0"
                                             ToolTip="สร้างจุดสำรองระบบ แล้วตั้งค่าเฉพาะหัวข้อที่ติ๊กถูกไว้ด้านบนทั้งหมดในรอบเดียว"/>
+                                    <Button x:Name="BtnToggleShortcutArrow" Content="ลบลูกศรไอคอนหน้าจอ" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"
+                                            ToolTip="สลับซ่อนหรือแสดงลูกศรตรงมุมไอคอน Shortcut บนหน้าจอทันที (คลิกเดียวสลับได้ตลอด ไม่เกิดกรอบดำ)"/>
                                     <Button x:Name="BtnRestartExplorer" Content="รีสตาร์ทหน้าจอ Explorer" Style="{StaticResource SecondaryBtn}"
                                             ToolTip="ใช้รีเฟรชหน้าจอ Desktop และแถบ Taskbar ทันทีเมื่อไอคอนยังไม่ขึ้นหรือแถบล่างค้าง"/>
                                 </StackPanel>
@@ -829,7 +833,7 @@ function Show-ManualDialog {
                     <StackPanel>
                         <TextBlock Text="3. ปุ่ม &quot;ยกเลิกการตั้งค่าที่ปรับไป&quot; ด้านซ้ายล่างทำอะไรบ้าง?" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
                         <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#1E293B">
-                            ปุ่มนี้ไม่ใช่การล้างเครื่อง ไม่ลบไฟล์งาน ไม่ลบโปรแกรม และไม่ลบภาษาไทย!&#x0a;แต่จะคืนค่าการตั้งค่า 6 อย่างกลับเป็นค่าเดิมของ Windows เท่านั้น:&#x0a;• แผนพลังงานกลับเป็น Balanced + เปิดพักไฟ USB/PCIe&#x0a;• เปิด Fast Startup และคืนค่า MPO&#x0a;• คืนค่าความเร็วเมาส์และ Sticky Keys&#x0a;• เปิด Widget, Bing Search และ OneDrive เปิดเองตอนเปิดเครื่อง&#x0a;• คืนค่าการเด้งถาม Yes/No ของ UAC&#x0a;• ซ่อนไอคอน This PC/Control Panel และซ่อนนามสกุลไฟล์&#x0a;* หากเผลอกดไป แค่ไปแท็บแรกแล้วกด &quot;เริ่มตั้งค่าตามที่เลือก&quot; ทุกอย่างก็กลับมาเหมือนเดิมใน 5 วินาทีครับ
+                            ปุ่มนี้ไม่ใช่การล้างเครื่อง ไม่ลบไฟล์งาน ไม่ลบโปรแกรม และไม่ลบภาษาไทย!&#x0a;แต่จะคืนค่าการตั้งค่า 6 อย่างกลับเป็นค่าเดิมของ Windows เท่านั้น:&#x0a;• แผนพลังงานกลับเป็น Balanced + เปิดพักไฟ USB/PCIe&#x0a;• เปิด Fast Startup และคืนค่า MPO&#x0a;• คืนค่าความเร็วเมาส์และ Sticky Keys&#x0a;• เปิด Widget, Bing Search และ OneDrive เปิดเองตอนเปิดเครื่อง&#x0a;• คืนค่าการเด้งถาม Yes/No ของ UAC&#x0a;• ซ่อนไอคอน This PC/Control Panel, ซ่อนนามสกุลไฟล์ และคืนค่าลูกศรไอคอนหน้าจอ&#x0a;* หากเผลอกดไป แค่ไปแท็บแรกแล้วกด &quot;เริ่มตั้งค่าตามที่เลือก&quot; ทุกอย่างก็กลับมาเหมือนเดิมใน 5 วินาทีครับ
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -1487,6 +1491,91 @@ function Invoke-RefreshExplorer {
     Start-Process explorer.exe
 }
 
+$script:BlankShortcutIcoPath = 'C:\Windows\iHC_BlankShortcut.ico'
+$script:ShellIconsRegPath = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons'
+
+function New-BlankIconFile {
+    param([string]$Path = $script:BlankShortcutIcoPath)
+    $bytes = New-Object byte[] 4286
+    # ICONDIR (6 bytes): reserved=0, type=1 (ICO), count=1
+    $bytes[2] = 1
+    $bytes[4] = 1
+    # ICONDIRENTRY (16 bytes): 32x32, 32bpp, size=4264 (0x10A8), offset=22 (0x16)
+    $bytes[6]  = 32
+    $bytes[7]  = 32
+    $bytes[10] = 1
+    $bytes[12] = 32
+    $bytes[14] = 0xA8
+    $bytes[15] = 0x10
+    $bytes[18] = 22
+    # BITMAPINFOHEADER (40 bytes at offset 22): biSize=40, biWidth=32, biHeight=64, biPlanes=1, biBitCount=32, biSizeImage=4224 (0x1080)
+    $bytes[22] = 40
+    $bytes[26] = 32
+    $bytes[30] = 64
+    $bytes[34] = 1
+    $bytes[36] = 32
+    $bytes[42] = 0x80
+    $bytes[43] = 0x10
+    # XOR mask (4096 bytes at offset 62..4157) = all 0x00 (transparent)
+    # AND mask (128 bytes at offset 4158..4285) = all 0xFF (transparent)
+    for ($i = 4158; $i -lt 4286; $i++) { $bytes[$i] = 0xFF }
+    [System.IO.File]::WriteAllBytes($Path, $bytes)
+}
+
+function Test-ShortcutArrowRemoved {
+    $prop = Get-ItemProperty -Path $script:ShellIconsRegPath -Name '29' -ErrorAction SilentlyContinue
+    return ($null -ne $prop -and -not [string]::IsNullOrWhiteSpace($prop.'29'))
+}
+
+function Invoke-RefreshIconCache {
+    Write-AppLog "กำลังล้าง Icon Cache และรีสตาร์ทหน้าจอ Explorer..."
+    Get-Process explorer -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 600
+    $icDir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Explorer'
+    if (Test-Path -LiteralPath $icDir) {
+        Get-ChildItem -LiteralPath $icDir -Filter 'iconcache*.db' -Force -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+    }
+    $legacyCache = Join-Path $env:LOCALAPPDATA 'IconCache.db'
+    if (Test-Path -LiteralPath $legacyCache) {
+        Remove-Item -LiteralPath $legacyCache -Force -ErrorAction SilentlyContinue
+    }
+    Start-Process explorer.exe
+    Start-Sleep -Milliseconds 500
+    if (Get-Command ie4uinit.exe -ErrorAction SilentlyContinue) {
+        & ie4uinit.exe -show 2>$null | Out-Null
+    }
+}
+
+function Set-ShortcutArrowHidden {
+    param([bool]$Hide = $true)
+    if ($Hide) {
+        Write-AppLog "กำลังสร้างไอคอนโปร่งใสและลบลูกศรไอคอนหน้าจอ..."
+        New-BlankIconFile -Path $script:BlankShortcutIcoPath
+        if (-not (Test-Path $script:ShellIconsRegPath)) {
+            New-Item -Path $script:ShellIconsRegPath -Force | Out-Null
+        }
+        Set-ItemProperty -Path $script:ShellIconsRegPath -Name '29' -Value $script:BlankShortcutIcoPath -Type String
+    } else {
+        Write-AppLog "กำลังคืนค่าลูกศรไอคอนหน้าจอกลับเป็นค่าเดิม..."
+        if (Test-Path $script:ShellIconsRegPath) {
+            Remove-ItemProperty -Path $script:ShellIconsRegPath -Name '29' -ErrorAction SilentlyContinue
+        }
+        if (Test-Path -LiteralPath $script:BlankShortcutIcoPath) {
+            Remove-Item -LiteralPath $script:BlankShortcutIcoPath -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+function Update-ShortcutArrowButton {
+    $btn = $Window.FindName('BtnToggleShortcutArrow')
+    if (-not $btn) { return }
+    if (Test-ShortcutArrowRemoved) {
+        $btn.Content = 'คืนค่าลูกศรไอคอนหน้าจอ'
+    } else {
+        $btn.Content = 'ลบลูกศรไอคอนหน้าจอ'
+    }
+}
+
 function Invoke-SyncBangkokTime {
     Write-AppLog "กำลังตั้งโซนเวลาไทย (UTC+7) และซิงก์เวลาให้ตรง..."
     & tzutil /s "SE Asia Standard Time" | Out-Null
@@ -1619,16 +1708,42 @@ $Window.FindName('BtnApplySetup').Add_Click({
     try {
         Invoke-SafeRestorePoint
         $needExplorer = $false
+        $needIconCache = $false
         if ($Window.FindName('ChkLang').IsChecked) { Apply-LanguageAndRegion }
         if ($Window.FindName('ChkDesktop').IsChecked) { Apply-DesktopAndExplorer; $needExplorer = $true }
+        if ($Window.FindName('ChkNoArrow').IsChecked) { Set-ShortcutArrowHidden -Hide $true; $needIconCache = $true }
         if ($Window.FindName('ChkPerf').IsChecked) { Apply-FreezeAndPowerTweaks -FullCleanUi $true; $needExplorer = $true }
         if ($Window.FindName('ChkUAC').IsChecked) { Apply-UacNeverNotify }
-        if ($needExplorer) { Invoke-RefreshExplorer }
+        if ($needIconCache) { Invoke-RefreshIconCache } elseif ($needExplorer) { Invoke-RefreshExplorer }
+        Update-ShortcutArrowButton
         Update-StartupSummary
         Write-AppLog "ตั้งค่าตามที่เลือกเสร็จสมบูรณ์! กรุณารีสตาร์ทเครื่อง 1 ครั้ง"
         [System.Windows.MessageBox]::Show("ตั้งค่าเรียบร้อยแล้ว! กรุณารีสตาร์ทเครื่อง 1 ครั้งเพื่อให้ปุ่ม ~ และภาษาไทยทำงานครบ", $Config.appName, 'OK', 'Information') | Out-Null
     } catch {
         Write-AppLog "เกิดข้อผิดพลาด: $($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, $Config.appName, 'OK', 'Error') | Out-Null
+    }
+})
+
+$Window.FindName('BtnToggleShortcutArrow').Add_Click({
+    try {
+        $isRemoved = Test-ShortcutArrowRemoved
+        Invoke-SafeRestorePoint
+        if ($isRemoved) {
+            Set-ShortcutArrowHidden -Hide $false
+            Invoke-RefreshIconCache
+            Update-ShortcutArrowButton
+            Write-AppLog "คืนค่าลูกศรไอคอนหน้าจอเรียบร้อยแล้ว"
+            [System.Windows.MessageBox]::Show("คืนค่าลูกศรไอคอนหน้าจอกลับเป็นค่าเดิมเรียบร้อยครับ", $Config.appName, 'OK', 'Information') | Out-Null
+        } else {
+            Set-ShortcutArrowHidden -Hide $true
+            Invoke-RefreshIconCache
+            Update-ShortcutArrowButton
+            Write-AppLog "ลบลูกศรไอคอนหน้าจอเรียบร้อยแล้ว"
+            [System.Windows.MessageBox]::Show("ลบลูกศรตรงมุมไอคอนหน้าจอเรียบร้อยครับ (กดปุ่มเดิมอีกครั้งเพื่อคืนค่าได้ตลอด)", $Config.appName, 'OK', 'Information') | Out-Null
+        }
+    } catch {
+        Write-AppLog "สลับสถานะลูกศรไอคอนไม่สำเร็จ: $($_.Exception.Message)"
         [System.Windows.MessageBox]::Show($_.Exception.Message, $Config.appName, 'OK', 'Error') | Out-Null
     }
 })
@@ -2268,12 +2383,22 @@ $Window.FindName('BtnRevertAll').Add_Click({
         Set-ItemProperty -Path $deskKey -Name '{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}' -Value 1 -Type DWord
     }
 
-    Invoke-RefreshExplorer
+    $revertedArrow = $false
+    if (Test-ShortcutArrowRemoved) {
+        Set-ShortcutArrowHidden -Hide $false
+        $revertedArrow = $true
+    }
+
+    if ($revertedArrow) { Invoke-RefreshIconCache } else { Invoke-RefreshExplorer }
+    Update-ShortcutArrowButton
     Update-StartupSummary
     Write-AppLog "ยกเลิกการตั้งค่ากลับเป็นค่าเดิมเรียบร้อย (ไม่ลบไฟล์หรือโปรแกรมใดๆ)"
     [System.Windows.MessageBox]::Show("ยกเลิกการตั้งค่าที่ปรับไปเรียบร้อยแล้ว (ไม่ได้ลบไฟล์หรือโปรแกรมใดๆ) กรุณารีสตาร์ทเครื่อง 1 ครั้ง", $Config.appName, 'OK', 'Information') | Out-Null
 })
 
-$Window.Add_ContentRendered({ Update-StartupSummary })
+$Window.Add_ContentRendered({
+    Update-ShortcutArrowButton
+    Update-StartupSummary
+})
 Write-AppLog "พร้อมใช้งาน ($Mode Mode) - $($Config.credit)"
 $null = $Window.ShowDialog()
