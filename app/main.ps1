@@ -12,7 +12,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 
 $ConfigPath = Join-Path $BaseDir 'config.json'
 if (-not (Test-Path -LiteralPath $ConfigPath)) {
-    [System.Windows.MessageBox]::Show("ไม่พบไฟล์ config.json ที่ $ConfigPath", "iHC WinTools", 'OK', 'Error') | Out-Null
+    [System.Windows.MessageBox]::Show("ไม่พบไฟล์ config.json ที่ $ConfigPath", "iHC WinTools Utility", 'OK', 'Error') | Out-Null
     exit 1
 }
 
@@ -68,7 +68,7 @@ function New-AppIcon {
 [string]$XAML = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="iHC WinTools"
+        Title="iHC WinTools Utility"
         Width="1020" Height="740" MinWidth="860" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True"
@@ -309,7 +309,7 @@ function New-AppIcon {
                         </Grid>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="TxtAppTitle" Text="iHC WinTools" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="TxtAppTitle" Text="iHC WinTools Utility" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
                         <TextBlock Text="เครื่องมือช่วยตั้งค่า ตรวจอาการ และแก้ปัญหา Windows 10 / 11 (ชี้เมาส์ที่ปุ่มเพื่อดูวิธีใช้)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                 </StackPanel>
@@ -317,7 +317,7 @@ function New-AppIcon {
                     <Button x:Name="BtnManual" Content="คู่มือ" Style="{StaticResource CompactSecondaryBtn}" Margin="0,0,8,0"
                             ToolTip="เปิดคู่มือการใช้งานสั้นๆ วิธีรีเซ็ต Windows และความหมายของแต่ละปุ่ม"/>
                     <Border Background="{StaticResource BgActiveNavBrush}" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="5" Padding="9,4" Margin="0,0,8,0">
-                        <TextBlock x:Name="TxtVersionBadge" Text="v1.6.0" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                        <TextBlock x:Name="TxtVersionBadge" Text="v1.6.1" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
                     </Border>
                     <Border Background="{StaticResource BgSidebarBrush}" BorderBrush="{StaticResource BorderControlBrush}" BorderThickness="1" CornerRadius="5" Padding="9,4">
                         <TextBlock x:Name="TxtModeBadge" Text="Local" FontSize="11.5" FontWeight="Medium" Foreground="{StaticResource TextSecondaryBrush}"/>
@@ -789,7 +789,7 @@ function Show-ManualDialog {
     [string]$manualXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="คู่มือการใช้งาน iHC WinTools"
+        Title="คู่มือการใช้งาน iHC WinTools Utility"
         Width="660" Height="580" MinWidth="540" MinHeight="460"
         WindowStartupLocation="CenterOwner"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
@@ -804,7 +804,7 @@ function Show-ManualDialog {
 
         <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="18,12">
             <StackPanel>
-                <TextBlock x:Name="TxtManualHeader" Text="คู่มือการใช้งาน iHC WinTools v1.6.0" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock x:Name="TxtManualHeader" Text="คู่มือการใช้งาน iHC WinTools Utility v1.6.1" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
                 <TextBlock Text="สรุปวิธีใช้งานแต่ละหมวด แบบสั้น กระชับ อ่านจบใน 1 นาที" FontSize="12" Foreground="#475569"/>
             </StackPanel>
         </Border>
@@ -857,6 +857,7 @@ function Show-ManualDialog {
 '@
     $dlg = [Windows.Markup.XamlReader]::Parse($manualXaml)
     $dlg.Owner = $Window
+    $dlg.Title = "คู่มือการใช้งาน $($Config.appName)"
     $dlg.FindName('TxtManualHeader').Text = "คู่มือการใช้งาน $($Config.appName) v$($Config.version)"
     $null = $dlg.ShowDialog()
 }
@@ -1019,9 +1020,9 @@ function Invoke-SafeRestorePoint {
     Write-AppLog "กำลังสร้างจุดสำรองระบบ (System Restore Point)..."
     try {
         Enable-ComputerRestore -Drive "$($env:SystemDrive)\" -ErrorAction SilentlyContinue
-        Checkpoint-Computer -Description 'iHC WinTools Auto-Backup' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
+        Checkpoint-Computer -Description 'iHC WinTools Utility Auto-Backup' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
         $script:RestorePointCreated = $true
-        Write-AppLog "สร้างจุดสำรองระบบสำเร็จ (iHC WinTools Auto-Backup)"
+        Write-AppLog "สร้างจุดสำรองระบบสำเร็จ (iHC WinTools Utility Auto-Backup)"
     } catch {
         $script:RestorePointCreated = $true
         Write-AppLog "ข้ามการสร้างจุดสำรองระบบ (อาจเพิ่งสร้างไปภายใน 24 ชม. หรือ System Restore ถูกปิดไว้: $($_.Exception.Message))"
@@ -1127,7 +1128,7 @@ $Window.FindName('BtnAppsNone').Add_Click({
 })
 $Window.FindName('BtnInstallApps').Add_Click({
     $selected = @($AppCheckBoxes | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag })
-    Install-WingetPackageBatch -Title 'iHC WinTools - Install Apps' -Packages $selected
+    Install-WingetPackageBatch -Title 'iHC WinTools Utility - Install Apps' -Packages $selected
 })
 
 # Populate Stress Tools Buttons from config.json
@@ -1160,7 +1161,7 @@ foreach ($tool in $Config.stressTools) {
 }
 
 $Window.FindName('BtnStressAll').Add_Click({
-    Install-WingetPackageBatch -Title 'iHC WinTools - Install Stress Test Tools' -Packages @($Config.stressTools)
+    Install-WingetPackageBatch -Title 'iHC WinTools Utility - Install Stress Test Tools' -Packages @($Config.stressTools)
 })
 
 # Reset Prep Helpers (AutoApply Unattend.xml & PostReset.ps1)
@@ -1175,7 +1176,7 @@ function New-AutoApplyUnattendXml {
       <FirstLogonCommands>
         <SynchronousCommand wcm:action="add">
           <Order>1</Order>
-          <Description>iHC WinTools Post-Reset Setup</Description>
+          <Description>iHC WinTools Utility Post-Reset Setup</Description>
           <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Normal -File C:\ProgramData\iHC_WinTools\PostReset.ps1</CommandLine>
           <RequiresUserInput>false</RequiresUserInput>
         </SynchronousCommand>
@@ -1254,7 +1255,7 @@ function Log($m) {
     Add-Content -Path $LogFile -Value $line -Encoding UTF8
 }
 
-Log '=== iHC WinTools Post-Reset Auto Setup ==='
+Log '=== iHC WinTools Utility Post-Reset Auto Setup ==='
 '@
     $body += "`r`n`$DoSetup = $setupFlag`r`n`$DoUltraViewer = $uvFlag`r`n`$DoRustDesk = $rdFlag`r`n"
     $body += @'
@@ -1909,7 +1910,7 @@ $Window.FindName('BtnPrepReset').Add_Click({
             $onlineCmd = @(
                 '@echo off'
                 'setlocal'
-                'title iHC WinTools Launcher'
+                'title iHC WinTools Utility Launcher'
                 'set "GITHUB_RAW_BASE=https://raw.githubusercontent.com/toeiclub96-ux/iHC-WinTools/main"'
                 'net session >nul 2>&1'
                 'if %errorlevel% neq 0 ('

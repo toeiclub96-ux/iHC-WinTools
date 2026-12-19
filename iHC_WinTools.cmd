@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title iHC WinTools Launcher
+title iHC WinTools Utility Launcher
 
 :: ====================================================================
 ::  Set your GitHub username below after pushing to GitHub (Public Repo)
@@ -18,7 +18,7 @@ if %errorlevel% neq 0 (
 
 :: 1. Local mode: run directly if app\main.ps1 exists next to this .cmd
 if exist "%~dp0app\main.ps1" (
-    echo Launching iHC WinTools ^(Local Mode^)...
+    echo Launching iHC WinTools Utility ^(Local Mode^)...
     powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "%~dp0app\main.ps1" -Mode Local -BaseDir "%~dp0app"
     exit /b %errorlevel%
 )
@@ -36,7 +36,7 @@ if %errorlevel%==0 (
 set "CACHE_DIR=%TEMP%\iHC_WinTools"
 if not exist "%CACHE_DIR%" mkdir "%CACHE_DIR%"
 
-echo Downloading latest iHC WinTools from GitHub...
+echo Downloading latest iHC WinTools Utility from GitHub...
 powershell -NoProfile -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $wc = New-Object System.Net.WebClient; $wc.Encoding = [System.Text.Encoding]::UTF8; $cfg = $wc.DownloadString('%GITHUB_RAW_BASE%/app/config.json'); $ps1 = $wc.DownloadString('%GITHUB_RAW_BASE%/app/main.ps1'); $utf8Bom = New-Object System.Text.UTF8Encoding($true); [System.IO.File]::WriteAllText('%CACHE_DIR%\config.json', $cfg, $utf8Bom); [System.IO.File]::WriteAllText('%CACHE_DIR%\main.ps1', $ps1, $utf8Bom)"
 if %errorlevel% neq 0 (
     echo.
